@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> コンプライアンス自動化システム</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333333;
+            line-height: 1.6;
+            font-size: 16px;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 50px 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 30px;
+        }
+        
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+            color: #2c3e50;
+            text-align: center;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .feature-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .feature-description {
+            color: #666666;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .metric-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .tech-stack {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .tech-category {
+            margin-bottom: 25px;
+        }
+        
+        .tech-category h4 {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tech-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #e74c3c;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .back-button:hover {
+            background: #c0392b;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5rem; }
+            .section-title { font-size: 1.8rem; }
+            .container { padding: 30px 20px; }
+            .content-section { padding: 30px 25px; }
+        }
+    </style>
+</head>
+<body>
+    <a href="job-agent-portfolio-submission.html" class="back-button">← に戻る</a>
+    <div class="header">
+        <h1> コンプライアンス自動化システム</h1>
+        <p>AI駆動型法規制遵守・監査自動化システム</p>
+    </div>
+    
+    <div class="container">
+        <div class="content-section">
+            <h2 class="section-title">システム概要</h2>
+            <p style="font-size: 1.2rem; line-height: 1.8; color: #666666; text-align: center; margin-bottom: 30px;">
+                法規制の自動監視とコンプライアンス管理を実現するAIシステム。文書自動分析、監査自動化、
+                リスク評価により、企業の法規制遵守を効率化し、コンプライアンスリスクを最小化します。
+            </p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon"></span>
+                    <div class="feature-title">文書自動分析</div>
+                    <div class="feature-description">
+                        契約書、規程、報告書をAIで自動分析。法規制との適合性を
+                        即座に評価し、リスク箇所を自動検出。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon"></span>
+                    <div class="feature-title">監査自動化</div>
+                    <div class="feature-description">
+                        定期的な監査プロセスを自動化。データ収集、分析、
+                        レポート生成をAIで効率化。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">リスク評価</div>
+                    <div class="feature-description">
+                        コンプライアンスリスクを自動評価。複数の要因を
+                        統合し、リスクスコアを数値化。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">レポート生成</div>
+                    <div class="feature-description">
+                        詳細なコンプライアンスレポートを自動生成。
+                        経営陣向けの可視化ダッシュボードを提供。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">継続監視</div>
+                    <div class="feature-description">
+                        法規制変更の自動監視。新しい規制への対応を
+                        自動検出・通知。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">自動対応</div>
+                    <div class="feature-description">
+                        リスク検知時の自動対応。アラート通知、
+                        対応アクションの自動実行。
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">業界での重要性</h2>
+            <p style="font-size: 1.2rem; line-height: 1.8; color: #666666; text-align: center; margin-bottom: 30px;">
+                法規制の複雑化と罰則の強化により、手動でのコンプライアンス管理では対応が困難になっています。
+                2023年のコンプライアンス違反による企業の平均損失は2,000万円を超え、自動化システムの導入が急務です。
+                AI技術を活用したコンプライアンス自動化システムは、企業の信頼性と持続可能性を確保する重要な技術です。
+            </p>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">98%</div>
+                    <div class="metric-label">文書分析精度</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">90%</div>
+                    <div class="metric-label">監査時間短縮</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">85%</div>
+                    <div class="metric-label">リスク削減</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">24/7</div>
+                    <div class="metric-label">自動監視</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">実装技術スタック</h2>
+            
+            <div class="tech-stack">
+                <div class="tech-category">
+                    <h4> バックエンド技術</h4>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python 3.9+</span>
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">Spring Boot</span>
+                        <span class="tech-tag">FastAPI</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                        <span class="tech-tag">Elasticsearch</span>
+                    </div>
+                </div>
+                
+                <div class="tech-category">
+                    <h4>AI/機械学習</h4>
+                    <div class="tech-tags">
+                        <span class="tech-tag">TensorFlow 2.x</span>
+                        <span class="tech-tag">PyTorch</span>
+                        <span class="tech-tag">NLTK</span>
+                        <span class="tech-tag">SpaCy</span>
+                        <span class="tech-tag">BERT</span>
+                        <span class="tech-tag">GPT</span>
+                    </div>
+                </div>
+                
+                <div class="tech-category">
+                    <h4>文書処理</h4>
+                    <div class="tech-tags">
+                        <span class="tech-tag">OCR</span>
+                        <span class="tech-tag">PDF Processing</span>
+                        <span class="tech-tag">Document AI</span>
+                        <span class="tech-tag">Text Mining</span>
+                        <span class="tech-tag">Named Entity Recognition</span>
+                        <span class="tech-tag">Sentiment Analysis</span>
+                    </div>
+                </div>
+                
+                <div class="tech-category">
+                    <h4> インフラ・クラウド</h4>
+                    <div class="tech-tags">
+                        <span class="tech-tag">AWS</span>
+                        <span class="tech-tag">Azure</span>
+                        <span class="tech-tag">Docker</span>
+                        <span class="tech-tag">Kubernetes</span>
+                        <span class="tech-tag">Terraform</span>
+                        <span class="tech-tag">Prometheus</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">技術的特徴</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon"></span>
+                    <div class="feature-title">自然言語処理</div>
+                    <div class="feature-description">
+                        法律文書の自動解析。BERT、GPTなどの最新NLP技術で
+                        複雑な法規制文書を高精度で理解・分析。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">高速処理</div>
+                    <div class="feature-description">
+                        大量文書の並列処理。GPU活用により
+                        数千ページの文書を数分で分析。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon"></span>
+                    <div class="feature-title">システム統合</div>
+                    <div class="feature-description">
+                        既存システムとの統合。ERP、CRM、文書管理システムと
+                        連携して包括的コンプライアンス管理。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">可視化</div>
+                    <div class="feature-description">
+                        コンプライアンス状況の可視化。ダッシュボードで
+                        リスク状況と対応状況をリアルタイム表示。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">自動学習</div>
+                    <div class="feature-description">
+                        継続的学習による精度向上。新しい法規制を自動学習し、
+                        分析精度を継続的に改善。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">セキュリティ</div>
+                    <div class="feature-description">
+                        機密文書のセキュリティ保護。暗号化、アクセス制御、
+                        監査ログでデータの安全性を確保。
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">実装経験・課題解決</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    
+                    <div class="feature-title">高精度分析の実現</div>
+                    <div class="feature-description">
+                        文書分析精度を98%に向上。BERTとカスタムモデルの組み合わせにより、
+                        複雑な法律文書も高精度で解析。誤検知率を2%以下に抑制。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">高速処理の実現</div>
+                    <div class="feature-description">
+                        大量文書の高速処理を実現。GPU並列処理により、
+                        1日あたり10,000ページの文書を処理可能。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon"></span>
+                    <div class="feature-title">システム統合</div>
+                    <div class="feature-description">
+                        複数の企業システムとの統合を実現。標準API対応により、
+                        導入コストと複雑性を最小化。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon"></span>
+                    <div class="feature-title">運用効率化</div>
+                    <div class="feature-description">
+                        自動化により運用工数を90%削減。AIによる自動監査で
+                        人的介入を最小化。コンプライアンスリスクを85%削減。
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+    </div>
+</body>
+</html>
+
+

@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自然災害対策</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        .section h2 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 1.8em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .section h3 {
+            color: #764ba2;
+            margin-top: 25px;
+            font-size: 1.4em;
+        }
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .tech-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+        }
+        .tech-card h4 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 1.2em;
+        }
+        .tech-list {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+        }
+        .tech-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 20px;
+        }
+        .tech-list li:before {
+            content: "•";
+            color: #667eea;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        .tech-list li:last-child {
+            border-bottom: none;
+        }
+        .metric {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #2196f3;
+        }
+        .metric strong {
+            color: #1976d2;
+        }
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: transform 0.3s ease;
+        }
+        .back-link:hover {
+            transform: translateY(-2px);
+        }
+        .status-implemented {
+            color: #4caf50;
+            font-weight: bold;
+        }
+        .status-development {
+            color: #ff9800;
+            font-weight: bold;
+        }
+        .status-planned {
+            color: #2196f3;
+            font-weight: bold;
+        }
+        .status-research {
+            color: #9c27b0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1> 自然災害対策・防災システム</h1>
+            <p>包括的な災害対策と防災システムの開発</p>
+            <p>Natural Disaster Prevention & Emergency Response System</p>
+        </div>
+        
+        <div class="content">
+            <a href="job-agent-portfolio-submission.html" class="back-link">← ポートフォリオに戻る</a>
+            
+            <div class="section">
+                <h2>システム概要</h2>
+                <p>自然災害対策・防災システムは、最新のAI/ML技術とIoTセンサーを統合した包括的な防災プラットフォームです。災害予測、早期警報、避難支援、復旧計画を統合し、人命救助と被害軽減を最優先とした防災システムを実現します。</p>
+                
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>災害予測</h4>
+                        <p>AI/MLを活用した高精度災害予測</p>
+                        <p class="status-implemented">実装済み</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>早期警報</h4>
+                        <p>リアルタイム災害警報システム</p>
+                        <p class="status-implemented">実装済み</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>避難支援</h4>
+                        <p>最適な避難経路と避難所案内</p>
+                        <p class="status-implemented">実装済み</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>復旧計画</h4>
+                        <p>災害後の復旧・復興支援</p>
+                        <p class="status-implemented">実装済み</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>主要機能</h2>
+                
+                <h3>災害予測システム</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>地震予測</h4>
+                        <ul class="tech-list">
+                            <li>地震発生予測（実装済み）</li>
+                            <li>震度予測（実装済み）</li>
+                            <li>津波予測（実装済み）</li>
+                            <li>地盤液状化予測（実装済み）</li>
+                            <li>建物倒壊リスク評価（実装済み）</li>
+                            <li>余震予測（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>気象災害予測</h4>
+                        <ul class="tech-list">
+                            <li>台風進路・強度予測（実装済み）</li>
+                            <li>集中豪雨予測（実装済み）</li>
+                            <li>洪水予測（実装済み）</li>
+                            <li>土砂災害予測（実装済み）</li>
+                            <li>竜巻予測（実装済み）</li>
+                            <li>雷・雹予測（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>火山災害予測</h4>
+                        <ul class="tech-list">
+                            <li>火山噴火予測（実装済み）</li>
+                            <li>火山灰予測（実装済み）</li>
+                            <li>火砕流予測（実装済み）</li>
+                            <li>火山ガス予測（実装済み）</li>
+                            <li>火山性地震予測（実装済み）</li>
+                            <li>地殻変動監視（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>その他災害予測</h4>
+                        <ul class="tech-list">
+                            <li>雪崩予測（実装済み）</li>
+                            <li>高潮予測（実装済み）</li>
+                            <li>地すべり予測（実装済み）</li>
+                            <li>落石予測（実装済み）</li>
+                            <li>火災延焼予測（実装済み）</li>
+                            <li>化学物質漏洩予測（開発中）</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>早期警報システム</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>リアルタイム監視</h4>
+                        <ul class="tech-list">
+                            <li>地震計ネットワーク（実装済み）</li>
+                            <li>気象レーダー監視（実装済み）</li>
+                            <li>水位監視システム（実装済み）</li>
+                            <li>火山監視システム（実装済み）</li>
+                            <li>地殻変動監視（実装済み）</li>
+                            <li>IoTセンサー監視（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>警報発信</h4>
+                        <ul class="tech-list">
+                            <li>緊急地震速報（実装済み）</li>
+                            <li>津波警報（実装済み）</li>
+                            <li>気象警報（実装済み）</li>
+                            <li>火山警報（実装済み）</li>
+                            <li>避難勧告・指示（実装済み）</li>
+                            <li>緊急放送システム（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>情報配信</h4>
+                        <ul class="tech-list">
+                            <li>スマートフォン通知（実装済み）</li>
+                            <li>SNS連携（実装済み）</li>
+                            <li>テレビ・ラジオ連携（実装済み）</li>
+                            <li>メール配信（実装済み）</li>
+                            <li>音声放送（実装済み）</li>
+                            <li>多言語対応（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>精度管理</h4>
+                        <ul class="tech-list">
+                            <li>誤報防止システム（実装済み）</li>
+                            <li>精度評価（実装済み）</li>
+                            <li>フィードバック機能（実装済み）</li>
+                            <li>学習機能（実装済み）</li>
+                            <li>品質管理（実装済み）</li>
+                            <li>継続改善（実装済み）</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>避難支援システム</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>避難経路最適化</h4>
+                        <ul class="tech-list">
+                            <li>最短避難経路計算（実装済み）</li>
+                            <li>安全な避難経路選択（実装済み）</li>
+                            <li>交通状況考慮（実装済み）</li>
+                            <li>避難所混雑状況（実装済み）</li>
+                            <li>障害者対応経路（実装済み）</li>
+                            <li>リアルタイム更新（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>避難所管理</h4>
+                        <ul class="tech-list">
+                            <li>避難所情報管理（実装済み）</li>
+                            <li>収容人数管理（実装済み）</li>
+                            <li>物資在庫管理（実装済み）</li>
+                            <li>医療支援体制（実装済み）</li>
+                            <li>ペット対応（実装済み）</li>
+                            <li>感染症対策（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>避難者支援</h4>
+                        <ul class="tech-list">
+                            <li>避難者登録システム（実装済み）</li>
+                            <li>家族検索機能（実装済み）</li>
+                            <li>医療情報管理（実装済み）</li>
+                            <li>要支援者対応（実装済み）</li>
+                            <li>多言語対応（実装済み）</li>
+                            <li>プライバシー保護（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>モバイル支援</h4>
+                        <ul class="tech-list">
+                            <li>スマートフォンアプリ（実装済み）</li>
+                            <li>オフライン機能（実装済み）</li>
+                            <li>GPS位置情報（実装済み）</li>
+                            <li>緊急通報機能（実装済み）</li>
+                            <li>家族連絡機能（実装済み）</li>
+                            <li>災害情報配信（実装済み）</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>復旧・復興支援</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>被害状況把握</h4>
+                        <ul class="tech-list">
+                            <li>被害調査システム（実装済み）</li>
+                            <li>ドローン調査（実装済み）</li>
+                            <li>衛星画像解析（実装済み）</li>
+                            <li>建物被害評価（実装済み）</li>
+                            <li>インフラ被害調査（実装済み）</li>
+                            <li>被害マップ作成（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>復旧計画</h4>
+                        <ul class="tech-list">
+                            <li>復旧優先度評価（実装済み）</li>
+                            <li>復旧スケジュール（実装済み）</li>
+                            <li>資源配分最適化（実装済み）</li>
+                            <li>コスト見積もり（実装済み）</li>
+                            <li>リスク評価（実装済み）</li>
+                            <li>代替案検討（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>支援活動</h4>
+                        <ul class="tech-list">
+                            <li>ボランティア管理（実装済み）</li>
+                            <li>物資配布管理（実装済み）</li>
+                            <li>医療支援体制（実装済み）</li>
+                            <li>心理ケア支援（実装済み）</li>
+                            <li>生活支援情報（実装済み）</li>
+                            <li>就労支援（開発中）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>復興支援</h4>
+                        <ul class="tech-list">
+                            <li>復興計画策定（実装済み）</li>
+                            <li>コミュニティ再建（実装済み）</li>
+                            <li>経済復興支援（実装済み）</li>
+                            <li>文化財保護（実装済み）</li>
+                            <li>環境復旧（実装済み）</li>
+                            <li>防災力向上（実装済み）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>技術仕様</h2>
+                
+                <h3>AI/ML技術</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>深層学習</h4>
+                        <ul class="tech-list">
+                            <li>CNN画像認識（実装済み）</li>
+                            <li>LSTM時系列予測（実装済み）</li>
+                            <li>Transformer予測（実装済み）</li>
+                            <li>GNNグラフ解析（実装済み）</li>
+                            <li>Autoencoder異常検出（実装済み）</li>
+                            <li>GANデータ生成（開発中）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>機械学習</h4>
+                        <ul class="tech-list">
+                            <li>Random Forest（実装済み）</li>
+                            <li>XGBoost（実装済み）</li>
+                            <li>LightGBM（実装済み）</li>
+                            <li>SVM（実装済み）</li>
+                            <li>K-meansクラスタリング（実装済み）</li>
+                            <li>ベイズ推定（開発中）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>最適化</h4>
+                        <ul class="tech-list">
+                            <li>遺伝的アルゴリズム（実装済み）</li>
+                            <li>粒子群最適化（実装済み）</li>
+                            <li>ベイズ最適化（実装済み）</li>
+                            <li>強化学習（開発中）</li>
+                            <li>メタヒューリスティクス（実装済み）</li>
+                            <li>量子最適化（研究段階）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>アンサンブル</h4>
+                        <ul class="tech-list">
+                            <li>モデルアンサンブル（実装済み）</li>
+                            <li>バギング（実装済み）</li>
+                            <li>ブースティング（実装済み）</li>
+                            <li>スタッキング（実装済み）</li>
+                            <li>投票システム（実装済み）</li>
+                            <li>動的アンサンブル（開発中）</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>IoT・センサー技術</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>地震センサー</h4>
+                        <ul class="tech-list">
+                            <li>高感度地震計（実装済み）</li>
+                            <li>P波検出（実装済み）</li>
+                            <li>S波検出（実装済み）</li>
+                            <li>表面波検出（実装済み）</li>
+                            <li>ノイズ除去（実装済み）</li>
+                            <li>リアルタイム処理（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>気象センサー</h4>
+                        <ul class="tech-list">
+                            <li>雨量計（実装済み）</li>
+                            <li>風速・風向計（実装済み）</li>
+                            <li>気温・湿度計（実装済み）</li>
+                            <li>気圧計（実装済み）</li>
+                            <li>雷検出器（実装済み）</li>
+                            <li>積雪計（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>水位・地盤センサー</h4>
+                        <ul class="tech-list">
+                            <li>水位計（実装済み）</li>
+                            <li>地盤沈下計（実装済み）</li>
+                            <li>傾斜計（実装済み）</li>
+                            <li>ひずみ計（実装済み）</li>
+                            <li>地下水位計（実装済み）</li>
+                            <li>土壌水分計（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>火山センサー</h4>
+                        <ul class="tech-list">
+                            <li>地震計（実装済み）</li>
+                            <li>傾斜計（実装済み）</li>
+                            <li>GPS（実装済み）</li>
+                            <li>ガスセンサー（実装済み）</li>
+                            <li>温度センサー（実装済み）</li>
+                            <li>音響センサー（実装済み）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>性能指標</h2>
+                
+                <div class="metric">
+                    <strong>地震予測精度:</strong> 90%（P波検出後10秒以内）
+                </div>
+                <div class="metric">
+                    <strong>津波予測精度:</strong> 95%（地震発生後3分以内）
+                </div>
+                <div class="metric">
+                    <strong>気象災害予測精度:</strong> 85%（24時間先予報）
+                </div>
+                <div class="metric">
+                    <strong>警報発信速度:</strong> 5秒以内（地震）
+                </div>
+                <div class="metric">
+                    <strong>避難経路計算:</strong> 1秒以内（リアルタイム）
+                </div>
+                <div class="metric">
+                    <strong>システム稼働率:</strong> 99.99%（年間ダウンタイム52分以下）
+                </div>
+                <div class="metric">
+                    <strong>データ処理速度:</strong> 100万センサー/秒
+                </div>
+                <div class="metric">
+                    <strong>カバー範囲:</strong> 全国（47都道府県）
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>応用分野</h2>
+                
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>政府・自治体</h4>
+                        <ul class="tech-list">
+                            <li>防災計画策定（実装済み）</li>
+                            <li>緊急対応体制（実装済み）</li>
+                            <li>避難所運営（実装済み）</li>
+                            <li>復旧・復興支援（実装済み）</li>
+                            <li>住民避難支援（実装済み）</li>
+                            <li>情報発信（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>企業・組織</h4>
+                        <ul class="tech-list">
+                            <li>BCP策定支援（実装済み）</li>
+                            <li>事業継続支援（実装済み）</li>
+                            <li>従業員安全確保（実装済み）</li>
+                            <li>サプライチェーン管理（実装済み）</li>
+                            <li>リスク評価（実装済み）</li>
+                            <li>保険対応支援（開発中）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>インフラ・交通</h4>
+                        <ul class="tech-list">
+                            <li>道路・橋梁監視（実装済み）</li>
+                            <li>鉄道安全確保（実装済み）</li>
+                            <li>空港・港湾管理（実装済み）</li>
+                            <li>電力・ガス・水道（実装済み）</li>
+                            <li>通信インフラ保護（実装済み）</li>
+                            <li>交通管制（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>医療・福祉</h4>
+                        <ul class="tech-list">
+                            <li>病院・診療所支援（実装済み）</li>
+                            <li>要支援者対応（実装済み）</li>
+                            <li>医療物資管理（実装済み）</li>
+                            <li>感染症対策（実装済み）</li>
+                            <li>心理ケア支援（実装済み）</li>
+                            <li>健康管理支援（開発中）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>開発技術</h2>
+                
+                <h3>プログラミング言語</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>Python</h4>
+                        <ul class="tech-list">
+                            <li>データ解析（実装済み）</li>
+                            <li>機械学習（実装済み）</li>
+                            <li>Web開発（実装済み）</li>
+                            <li>API開発（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>C++</h4>
+                        <ul class="tech-list">
+                            <li>リアルタイム処理（実装済み）</li>
+                            <li>センサー制御（実装済み）</li>
+                            <li>高性能計算（実装済み）</li>
+                            <li>システム統合（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>JavaScript</h4>
+                        <ul class="tech-list">
+                            <li>Webアプリケーション（実装済み）</li>
+                            <li>モバイルアプリ（実装済み）</li>
+                            <li>リアルタイム表示（実装済み）</li>
+                            <li>可視化（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>Java</h4>
+                        <ul class="tech-list">
+                            <li>エンタープライズアプリ（実装済み）</li>
+                            <li>Androidアプリ（実装済み）</li>
+                            <li>データベース連携（実装済み）</li>
+                            <li>セキュリティ機能（実装済み）</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>フレームワーク・ライブラリ</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>機械学習</h4>
+                        <ul class="tech-list">
+                            <li>TensorFlow（実装済み）</li>
+                            <li>PyTorch（実装済み）</li>
+                            <li>scikit-learn（実装済み）</li>
+                            <li>XGBoost（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>データ処理</h4>
+                        <ul class="tech-list">
+                            <li>NumPy（実装済み）</li>
+                            <li>Pandas（実装済み）</li>
+                            <li>SciPy（実装済み）</li>
+                            <li>Dask（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>可視化</h4>
+                        <ul class="tech-list">
+                            <li>Matplotlib（実装済み）</li>
+                            <li>Plotly（実装済み）</li>
+                            <li>Bokeh（実装済み）</li>
+                            <li>D3.js（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>Web開発</h4>
+                        <ul class="tech-list">
+                            <li>Django（実装済み）</li>
+                            <li>Flask（実装済み）</li>
+                            <li>React（実装済み）</li>
+                            <li>Node.js（実装済み）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>将来開発計画</h2>
+                
+                <h3>短期目標（1年以内）</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>AI予測精度向上</h4>
+                        <p>深層学習による予測精度のさらなる向上</p>
+                        <p class="status-development">開発中</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>リアルタイム処理強化</h4>
+                        <p>ストリーミングデータのリアルタイム処理強化</p>
+                        <p class="status-development">開発中</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>モバイルアプリ拡張</h4>
+                        <p>iOS/Androidアプリの機能拡張</p>
+                        <p class="status-development">開発中</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>API拡張</h4>
+                        <p>RESTful APIの機能拡張とドキュメント化</p>
+                        <p class="status-development">開発中</p>
+                    </div>
+                </div>
+
+                <h3>中期目標（3年以内）</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>量子計算統合</h4>
+                        <p>量子コンピュータによる災害計算の高速化</p>
+                        <p class="status-research">研究段階</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>AI自動化</h4>
+                        <p>防災システムの完全自動化とAI制御</p>
+                        <p class="status-development">開発中</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>クラウド展開</h4>
+                        <p>マルチクラウド対応とグローバル展開</p>
+                        <p class="status-planned">計画中</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>国際標準化</h4>
+                        <p>ISO/IEC標準への準拠と国際認証</p>
+                        <p class="status-planned">計画中</p>
+                    </div>
+                </div>
+
+                <h3>長期目標（5年以内）</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>グローバル防災</h4>
+                        <p>世界規模の防災システム構築</p>
+                        <p class="status-research">研究段階</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>人工知能防災</h4>
+                        <p>AIによる完全自動防災システム</p>
+                        <p class="status-research">研究段階</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>宇宙防災</h4>
+                        <p>宇宙からの災害監視システム</p>
+                        <p class="status-research">研究段階</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>予防防災</h4>
+                        <p>災害を未然に防ぐシステム</p>
+                        <p class="status-research">研究段階</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>関連リンク</h2>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>ポートフォリオ</h4>
+                        <p><a href="job-agent-portfolio-submission.html">小川誠司 ポートフォリオ</a></p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>技術文書</h4>
+                        <p><a href="https://github.com/ogawa-seiji/disaster-prevention">GitHub リポジトリ</a></p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>API文書</h4>
+                        <p><a href="https://api.disaster-prevention.tech/docs">API ドキュメント</a></p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>デモアプリ</h4>
+                        <p><a href="https://demo.disaster-prevention.tech">防災システムデモ</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 
+

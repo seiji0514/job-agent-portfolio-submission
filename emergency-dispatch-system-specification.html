@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>緊急出動システム技術仕様書</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f8f9fa;
+            color: #333333;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        .header {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            color: white;
+            padding: 60px 0 40px 0;
+            text-align: center;
+        }
+        .header h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+        .header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: #ecf0f1;
+            font-weight: 400;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .section {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid #e1e8ed;
+        }
+        .section h2 {
+            font-family: 'Inter', sans-serif;
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        .section h3 {
+            font-family: 'Inter', sans-serif;
+            color: #34495e;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .section p {
+            margin-bottom: 15px;
+            font-size: 1rem;
+            color: #555555;
+        }
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .spec-table th, .spec-table td {
+            border: 1px solid #e1e8ed;
+            padding: 12px;
+            text-align: left;
+        }
+        .spec-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        .architecture-diagram {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #e74c3c;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .back-button:hover {
+            background: #c0392b;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .back-link {
+            display: inline-block;
+            background: #9b59b6;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        .back-link:hover {
+            background: #8e44ad;
+            transform: translateY(-1px);
+        }
+        .requirement-list {
+            list-style: none;
+            padding: 0;
+        }
+        .requirement-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #ecf0f1;
+            color: #555555;
+        }
+        .requirement-list li:before {
+            content: " ";
+            margin-right: 10px;
+        }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.2rem; }
+            .section { padding: 25px 20px; }
+            .spec-table { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <a href="job-agent-portfolio-submission.html" class="back-button">← に戻る</a>
+    <div class="header">
+        <h1> 緊急出動システム技術仕様書</h1>
+        <p>緊急出動・自動制御・統合管理を統合した緊急出動システム。自動出動・統合制御・最適化機能を実装</p>
+    </div>
+    
+    <div class="container">
+        <!-- システム概要 -->
+        <div class="section">
+            <h2>システム概要</h2>
+            <p>緊急出動システムは、緊急事態発生時の迅速な対応部隊の出動を管理する包括的な緊急出動システムです。自動出動・統合制御・最適化機能を備え、効率的で迅速な緊急対応を実現します。</p>
+            
+            <h3>設計思想</h3>
+            <h4>1.2.1 緊急出動設計思想</h4>
+            <ul class="requirement-list">
+                <li><strong>迅速出動:</strong> 緊急事態への迅速な出動・制御システム</li>
+                <li><strong>リアルタイム制御:</strong> 24時間365日の継続的出動制御監視</li>
+                <li><strong>自動出動:</strong> 緊急事態への自動出動・制御システム</li>
+                <li><strong>統合管理:</strong> 複数出動部隊の統合による一元管理</li>
+            </ul>
+            
+            <h4>1.2.2 AI・機械学習設計思想</h4>
+            <ul class="requirement-list">
+                <li><strong>出動最適化:</strong> 複雑な出動状況を継続的に学習・最適化</li>
+                <li><strong>緊急検知:</strong> 既知・未知の緊急事態を自動検知</li>
+                <li><strong>予測的出動:</strong> 緊急事態パターンを予測し先制的出動を実現</li>
+                <li><strong>自動出動:</strong> AIは人間の判断を支援し、自動出動を実現</li>
+            </ul>
+            
+            <h4>1.2.3 システム設計思想</h4>
+            <ul class="requirement-list">
+                <li><strong>高可用性:</strong> 24時間365日の継続的な稼働を実現</li>
+                <li><strong>低遅延性:</strong> 緊急事態検知から出動までの超高速処理</li>
+                <li><strong>データ統合:</strong> 多様なセンサーデータソースからの情報統合</li>
+                <li><strong>スケーラビリティ:</strong> 大規模緊急出動対応に対応する柔軟な拡張性</li>
+            </ul>
+            
+            <h4>1.2.4 運用設計思想</h4>
+            <ul class="requirement-list">
+                <li><strong>自動化:</strong> 緊急出動プロセスの自動化により、出動チームが戦略的活動に集中</li>
+                <li><strong>リアルタイム対応:</strong> 緊急事態への即座の出動対応を実現</li>
+                <li><strong>品質監視:</strong> 緊急出動精度の継続的監視と改善</li>
+                <li><strong>安全性確保:</strong> 安全な緊急出動システムの運用</li>
+            </ul>
+            
+            <h3> 主要機能</h3>
+            <ul class="requirement-list">
+                <li>リアルタイム緊急事態検知・分析</li>
+                <li>自動出動部隊選定・配備</li>
+                <li>緊急出動経路最適化</li>
+                <li>出動部隊追跡・管理システム</li>
+                <li>緊急通信・連絡システム</li>
+                <li>現場状況分析・支援</li>
+                <li>出動完了・事後分析</li>
+            </ul>
+        </div>
+
+        <!-- システムアーキテクチャ -->
+        <div class="section">
+            <h2> システムアーキテクチャ</h2>
+            
+            <div class="architecture-diagram">
+                <h3> 緊急出動システム アーキテクチャ</h3>
+                <p>レイヤードアーキテクチャによる統合出動制御システム</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px;">
+                        <h4> プレゼンテーション層</h4>
+                        <p>React.js + TypeScript</p>
+                        <p>Material-UI + Redux</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px;">
+                        <h4>API層</h4>
+                        <p>Node.js + Express.js</p>
+                        <p>Python + FastAPI</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px;">
+                        <h4> AI処理層</h4>
+                        <p>TensorFlow + PyTorch</p>
+                        <p>出動最適化アルゴリズム</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px;">
+                        <h4>データ層</h4>
+                        <p>PostgreSQL + Redis</p>
+                        <p>Elasticsearch</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 機能仕様 -->
+        <div class="section">
+            <h2> 機能仕様</h2>
+            
+            <h3>緊急出動自動制御システム</h3>
+            <div class="code-block">
+// 緊急出動自動制御システム
+class EmergencyDispatchSystem {
+    constructor() {
+        this.emergencyAnalyzer = new EmergencyAnalyzer();
+        this.dispatchManager = new DispatchManager();
+        this.teamTracker = new TeamTracker();
+        this.communicationSystem = new EmergencyCommunication();
+    }
+    
+    async handleEmergency(emergencyData) {
+        // 緊急事態分析
+        const analysis = await this.emergencyAnalyzer.analyze(emergencyData);
+        
+        // 出動部隊選定
+        const dispatchTeams = await this.dispatchManager.selectTeams(analysis);
+        
+        // 出動実行
+        for (const team of dispatchTeams) {
+            await this.dispatchTeam(team, analysis);
+        }
+        
+        // 出動追跡開始
+        await this.startTeamTracking(dispatchTeams);
+    }
+    
+    async dispatchTeam(team, emergencyAnalysis) {
+        // 出動経路計算
+        const route = await this.calculateDispatchRoute(team.location, emergencyAnalysis.location);
+        
+        // 出動指示送信
+        await this.sendDispatchOrder(team, route, emergencyAnalysis);
+        
+        // 出動開始
+        await this.activateTeam(team);
+    }
+    
+    async calculateDispatchRoute(teamLocation, emergencyLocation) {
+        return {
+            route: this.findOptimalRoute(teamLocation, emergencyLocation),
+            estimatedTime: this.calculateETA(teamLocation, emergencyLocation),
+            priority: 'HIGH'
+        };
+    }
+}
+            </div>
+            
+            <h3>出動部隊追跡・管理システム</h3>
+            <div class="code-block">
+// 出動部隊追跡・管理システム
+class DispatchTeamTracker {
+    constructor() {
+        this.activeTeams = new Map();
+        this.emergencySites = new Map();
+        this.supportSystem = new FieldSupportSystem();
+    }
+    
+    async trackTeam(teamId, location, status) {
+        // 部隊位置・状況更新
+        const team = this.activeTeams.get(teamId);
+        team.currentLocation = location;
+        team.status = status;
+        team.lastUpdate = new Date();
+        
+        // 現場到着確認
+        if (this.hasReachedEmergencySite(team, location)) {
+            await this.handleTeamArrival(team);
+        }
+        
+        // 支援要請確認
+        if (team.needsSupport) {
+            await this.provideFieldSupport(team);
+        }
+    }
+    
+    async handleTeamArrival(team) {
+        // 現場状況分析
+        const siteAnalysis = await this.analyzeEmergencySite(team.emergencySite);
+        
+        // 部隊への指示更新
+        await this.updateTeamInstructions(team, siteAnalysis);
+        
+        // 支援要請の確認
+        if (siteAnalysis.requiresAdditionalSupport) {
+            await this.requestAdditionalSupport(team, siteAnalysis);
+        }
+    }
+    
+    async provideFieldSupport(team) {
+        // 現場支援システム起動
+        const support = await this.supportSystem.analyzeSupportNeeds(team);
+        
+        // 支援実行
+        await this.supportSystem.executeSupport(support);
+    }
+}
+            </div>
+        </div>
+
+        <!-- 技術要件 -->
+        <div class="section">
+            <h2>技術要件</h2>
+            
+            <h3>フロントエンド要件</h3>
+            <table class="spec-table">
+                <tr>
+                    <th>技術</th>
+                    <th>バージョン</th>
+                    <th>用途</th>
+                </tr>
+                <tr>
+                    <td>React.js</td>
+                    <td>18.x</td>
+                    <td>UIフレームワーク</td>
+                </tr>
+                <tr>
+                    <td>TypeScript</td>
+                    <td>5.x</td>
+                    <td>型安全性</td>
+                </tr>
+                <tr>
+                    <td>Material-UI</td>
+                    <td>5.x</td>
+                    <td>UIコンポーネント</td>
+                </tr>
+                <tr>
+                    <td>Redux</td>
+                    <td>4.x</td>
+                    <td>状態管理</td>
+                </tr>
+                <tr>
+                    <td>WebSocket</td>
+                    <td>-</td>
+                    <td>リアルタイム通信</td>
+                </tr>
+            </table>
+            
+            <h3>バックエンド要件</h3>
+            <table class="spec-table">
+                <tr>
+                    <th>技術</th>
+                    <th>バージョン</th>
+                    <th>用途</th>
+                </tr>
+                <tr>
+                    <td>Node.js</td>
+                    <td>18.x</td>
+                    <td>サーバーランタイム</td>
+                </tr>
+                <tr>
+                    <td>Express.js</td>
+                    <td>4.x</td>
+                    <td>Webフレームワーク</td>
+                </tr>
+                <tr>
+                    <td>Python</td>
+                    <td>3.11+</td>
+                    <td>AI処理</td>
+                </tr>
+                <tr>
+                    <td>FastAPI</td>
+                    <td>0.100+</td>
+                    <td>APIフレームワーク</td>
+                </tr>
+                <tr>
+                    <td>PostgreSQL</td>
+                    <td>15.x</td>
+                    <td>メインデータベース</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- データ仕様 -->
+        <div class="section">
+            <h2>データ仕様</h2>
+            
+            <h3>出動部隊データ構造</h3>
+            <div class="code-block">
+interface DispatchTeam {
+    id: string;
+    name: string;
+    type: TeamType;
+    currentLocation: {
+        latitude: number;
+        longitude: number;
+        address: string;
+    };
+    destination: {
+        emergencySiteId: string;
+        estimatedArrivalTime: Date;
+    };
+    status: 'STANDBY' | 'DISPATCHING' | 'ON_SITE' | 'RETURNING';
+    capabilities: string[];
+    equipment: Equipment[];
+    personnel: Personnel[];
+    lastUpdate: Date;
+}
+            </div>
+            
+            <h3>緊急事態データ構造</h3>
+            <div class="code-block">
+interface EmergencySite {
+    id: string;
+    type: EmergencyType;
+    location: {
+        latitude: number;
+        longitude: number;
+        address: string;
+    };
+    severity: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+    description: string;
+    requiredTeams: TeamType[];
+    currentTeams: string[];
+    estimatedResolutionTime: Date;
+    status: 'ACTIVE' | 'RESOLVED' | 'ESCALATED';
+}
+            </div>
+        </div>
+
+        <!-- AI・機械学習モデル -->
+        <div class="section">
+            <h2> AI・機械学習モデル</h2>
+            
+            <h3>出動最適化モデル</h3>
+            <ul class="requirement-list">
+                <li>部隊選定アルゴリズム (Team Selection Algorithm)</li>
+                <li>経路最適化 (Route Optimization)</li>
+                <li>時系列予測モデル (LSTM)</li>
+                <li>パターン認識モデル (CNN)</li>
+                <li>強化学習 (Q-Learning)</li>
+            </ul>
+            
+            <h3>モデル性能要件</h3>
+            <table class="spec-table">
+                <tr>
+                    <th>指標</th>
+                    <th>目標値</th>
+                    <th>測定方法</th>
+                </tr>
+                <tr>
+                    <td>部隊選定精度</td>
+                    <td>95%以上</td>
+                    <td>Team Selection Accuracy</td>
+                </tr>
+                <tr>
+                    <td>到着時間予測精度</td>
+                    <td>90%以上</td>
+                    <td>ETA Prediction Accuracy</td>
+                </tr>
+                <tr>
+                    <td>応答時間</td>
+                    <td>1秒以下</td>
+                    <td>End-to-End Latency</td>
+                </tr>
+                <tr>
+                    <td>可用性</td>
+                    <td>99.9%以上</td>
+                    <td>Uptime</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- API仕様 -->
+        <div class="section">
+            <h2>API仕様</h2>
+            
+            <h3>RESTful API</h3>
+            <div class="code-block">
+// 緊急事態登録API
+POST /api/v1/emergency/register
+{
+    "type": string,
+    "location": Location,
+    "description": string,
+    "severity": string
+}
+
+// 出動部隊選定API
+POST /api/v1/dispatch/select-teams
+{
+    "emergencyId": string,
+    "requiredCapabilities": string[],
+    "priority": string
+}
+
+// 部隊追跡API
+PUT /api/v1/dispatch/track/{teamId}
+{
+    "location": Location,
+    "status": string,
+    "timestamp": string
+}
+
+// 現場状況取得API
+GET /api/v1/emergency/{id}/status
+Response: {
+    "id": string,
+    "status": string,
+    "activeTeams": Team[],
+    "estimatedResolutionTime": string
+}
+            </div>
+            
+            <h3>GraphQL API</h3>
+            <div class="code-block">
+type DispatchTeam {
+    id: ID!
+    name: String!
+    type: TeamType!
+    currentLocation: Location!
+    destination: EmergencySite!
+    status: TeamStatus!
+    capabilities: [String!]!
+}
+
+type Query {
+    dispatchTeam(id: ID!): DispatchTeam
+    dispatchTeams(filter: TeamFilter): [DispatchTeam!]!
+    emergencySites: [EmergencySite!]!
+    dispatchStats: DispatchStats!
+}
+
+type Mutation {
+    updateTeamLocation(id: ID!, location: LocationInput!): DispatchTeam!
+    dispatchTeam(input: DispatchInput!): DispatchTeam!
+    updateEmergencyStatus(id: ID!, status: EmergencyStatus!): EmergencySite!
+}
+            </div>
+        </div>
+
+        <!-- セキュリティ要件 -->
+        <div class="section">
+            <h2> セキュリティ要件</h2>
+            
+            <h3>認証・認可</h3>
+            <ul class="requirement-list">
+                <li>OAuth 2.0 + JWT認証</li>
+                <li>Role-Based Access Control (RBAC)</li>
+                <li>Multi-Factor Authentication (MFA)</li>
+                <li>API Key管理</li>
+            </ul>
+            
+            <h3>暗号化・通信</h3>
+            <ul class="requirement-list">
+                <li>TLS 1.3暗号化通信</li>
+                <li>AES-256データ暗号化</li>
+                <li>RSA-4096鍵交換</li>
+                <li>Secure WebSocket通信</li>
+            </ul>
+            
+            <h3>監査・ログ</h3>
+            <ul class="requirement-list">
+                <li>包括的なアクセスログ</li>
+                <li>セキュリティイベント監視</li>
+                <li>異常検知・アラート</li>
+                <li>コンプライアンス監査</li>
+            </ul>
+        </div>
+
+        <!-- 運用・保守 -->
+        <div class="section">
+            <h2>運用・保守</h2>
+            
+            <h3>監視・ログ</h3>
+            <ul class="requirement-list">
+                <li>Prometheus + Grafana監視</li>
+                <li>ELK Stack (Elasticsearch, Logstash, Kibana)</li>
+                <li>Nagios監視システム</li>
+                <li>リアルタイムアラート</li>
+            </ul>
+            
+            <h3>バックアップ・復旧</h3>
+            <ul class="requirement-list">
+                <li>自動バックアップ (RTO: 4時間)</li>
+                <li>災害復旧計画 (RPO: 1時間)</li>
+                <li>地理的冗長性</li>
+                <li>定期復旧テスト</li>
+            </ul>
+            
+            <h3>パフォーマンス要件</h3>
+            <table class="spec-table">
+                <tr>
+                    <th>項目</th>
+                    <th>要件</th>
+                    <th>測定方法</th>
+                </tr>
+                <tr>
+                    <td>応答時間</td>
+                    <td>1秒以下</td>
+                    <td>95th percentile</td>
+                </tr>
+                <tr>
+                    <td>スループット</td>
+                    <td>1000 req/sec</td>
+                    <td>Load testing</td>
+                </tr>
+                <tr>
+                    <td>可用性</td>
+                    <td>99.9%以上</td>
+                    <td>Uptime monitoring</td>
+                </tr>
+                <tr>
+                    <td>スケーラビリティ</td>
+                    <td>水平スケーリング</td>
+                    <td>Auto-scaling</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 将来拡張 -->
+        <div class="section">
+            <h2> 将来拡張</h2>
+            <ul class="requirement-list">
+                <li>AI予測による事前出動準備システムの実装</li>
+                <li>完全自動化・自律型緊急出動システムの開発</li>
+                <li>国際緊急出動システムとの連携</li>
+                <li>量子コンピューティングによる高速出動分析</li>
+                <li>拡張現実（AR）による現場支援表示</li>
+                <li>ブロックチェーンによる出動記録管理</li>
+                <li>5G/6G通信による超高速出動通信</li>
+                <li>衛星通信による広域出動対応</li>
+            </ul>
+        </div>
+        
+       
+    </div>
+</body>
+</html> 
+

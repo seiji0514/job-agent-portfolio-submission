@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>サイバーセキュリティシステム技術仕様書</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        .section h2 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 1.8em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .section h3 {
+            color: #764ba2;
+            margin-top: 25px;
+            font-size: 1.4em;
+        }
+        .subsection {
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .tech-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .tech-card h4 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+        }
+        .warning {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #dc3545;
+            margin: 15px 0;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+            margin: 15px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+        th {
+            background: #667eea;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        .footer {
+            background: #343a40;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #e74c3c;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .back-button:hover {
+            background: #c0392b;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <a href="job-agent-portfolio-submission.html" class="back-button">← に戻る</a>
+    <div class="container">
+        <div class="header">
+            <h1>サイバーセキュリティシステム技術仕様書</h1>
+            <p>Cybersecurity Defense & Threat Intelligence Platform</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2>1. システム概要</h2>
+                <div class="subsection">
+                    <h3>1.1 システム目的</h3>
+                    <p>サイバーセキュリティシステムは、現代の複雑化するサイバー脅威に対抗するための包括的な防御プラットフォームです。AI・機械学習を活用した高度な脅威検出と、自動化された対応機能を提供します。</p>
+                    
+                    <h3>1.2 設計思想</h3>
+                    <h4>1.2.1 サイバーセキュリティ設計思想</h4>
+                    <ul>
+                        <li><strong>多層防御:</strong> 複数の防御層による包括的サイバーセキュリティ保護</li>
+                        <li><strong>ゼロトラスト:</strong> 全てのアクセスを検証するゼロトラストアーキテクチャ</li>
+                        <li><strong>プロアクティブ防御:</strong> サイバー攻撃前の予測的防御を実現</li>
+                        <li><strong>継続的監視:</strong> 24時間365日の継続的サイバーセキュリティ監視</li>
+                    </ul>
+                    
+                    <h4>1.2.2 AI・機械学習設計思想</h4>
+                    <ul>
+                        <li><strong>脅威理解:</strong> 複雑なサイバー脅威パターンを継続的に学習・理解</li>
+                        <li><strong>異常検知:</strong> 既知・未知のサイバー脅威を自動検知</li>
+                        <li><strong>予測的防御:</strong> サイバー攻撃パターンを予測し先制的防御を実現</li>
+                        <li><strong>自動対応:</strong> AIは人間の判断を支援し、自動対応を実現</li>
+                    </ul>
+                    
+                    <h4>1.2.3 システム設計思想</h4>
+                    <ul>
+                        <li><strong>高可用性:</strong> 24時間365日の継続的な稼働を実現</li>
+                        <li><strong>低遅延性:</strong> 脅威検知から対応までの超高速処理</li>
+                        <li><strong>プライバシー保護:</strong> サイバーセキュリティ監視に関わる個人情報を最大限に保護</li>
+                        <li><strong>スケーラビリティ:</strong> 大規模ネットワークに対応する柔軟な拡張性</li>
+                    </ul>
+                    
+                    <h4>1.2.4 運用設計思想</h4>
+                    <ul>
+                        <li><strong>自動化:</strong> 人的作業の自動化により、セキュリティチームが戦略的活動に集中</li>
+                        <li><strong>リアルタイム対応:</strong> サイバー脅威への即座の対応を実現</li>
+                        <li><strong>セキュリティ品質監視:</strong> サイバーセキュリティプロセスの継続的監視と改善</li>
+                        <li><strong>コンプライアンス対応:</strong> サイバーセキュリティ関連法規制への完全対応</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>主要機能：</strong>
+                        <ul>
+                            <li>AI ベース脅威検出</li>
+                            <li>自動化インシデントレスポンス</li>
+                            <li>脅威インテリジェンス統合</li>
+                            <li>セキュリティオーケストレーション</li>
+                            <li>予測的セキュリティ分析</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>1.2 システムアーキテクチャ</h3>
+                    <div class="tech-grid">
+                        <div class="tech-card">
+                            <h4>検出エンジン</h4>
+                            <ul>
+                                <li>AI 脅威検出</li>
+                                <li>行動分析</li>
+                                <li>異常検知</li>
+                                <li>パターンマッチング</li>
+                            </ul>
+                        </div>
+                        <div class="tech-card">
+                            <h4>分析エンジン</h4>
+                            <ul>
+                                <li>機械学習分析</li>
+                                <li>脅威相関分析</li>
+                                <li>リスク評価</li>
+                                <li>予測分析</li>
+                            </ul>
+                        </div>
+                        <div class="tech-card">
+                            <h4>対応エンジン</h4>
+                            <ul>
+                                <li>自動修復</li>
+                                <li>プレイブック実行</li>
+                                <li>エスカレーション</li>
+                                <li>フォレンジック</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>2. AI ベース脅威検出</h2>
+                
+                <div class="subsection">
+                    <h3>2.1 機械学習検出エンジン</h3>
+                    <p>深層学習と機械学習を活用した高度な脅威検出システムを提供します。</p>
+                    
+                    <div class="code-block">
+// AI 脅威検出システム
+class AIThreatDetection {
+    constructor() {
+        this.mlModels = new Map();
+        this.featureExtractors = new Map();
+    }
+    
+    async detectThreats(telemetryData) {
+        const threats = [];
+        
+        // ネットワーク脅威検出
+        const networkThreats = await this.detectNetworkThreats(telemetryData.network);
+        threats.push(...networkThreats);
+        
+        // エンドポイント脅威検出
+        const endpointThreats = await this.detectEndpointThreats(telemetryData.endpoint);
+        threats.push(...endpointThreats);
+        
+        return this.correlateThreats(threats);
+    }
+    
+    async detectNetworkThreats(networkData) {
+        const model = this.mlModels.get('network');
+        const features = await this.extractNetworkFeatures(networkData);
+        return await model.predict(features);
+    }
+}
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>2.2 行動分析 (UEBA)</h3>
+                    <p>ユーザーとエンティティの行動パターンを分析し、異常を検出します。</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>分析対象</th>
+                                <th>検出手法</th>
+                                <th>精度</th>
+                                <th>応答時間</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ユーザー行動</td>
+                                <td>機械学習 + 統計分析</td>
+                                <td>95%</td>
+                                <td>リアルタイム</td>
+                            </tr>
+                            <tr>
+                                <td>デバイス行動</td>
+                                <td>異常検知アルゴリズム</td>
+                                <td>92%</td>
+                                <td>数秒</td>
+                            </tr>
+                            <tr>
+                                <td>アプリケーション行動</td>
+                                <td>パターンマッチング</td>
+                                <td>89%</td>
+                                <td>リアルタイム</td>
+                            </tr>
+                            <tr>
+                                <td>ネットワーク行動</td>
+                                <td>深層学習</td>
+                                <td>94%</td>
+                                <td>数秒</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="subsection">
+                    <h3>2.3 予測的脅威分析</h3>
+                    <p>過去のデータと現在の状況を基に、将来の脅威を予測します。</p>
+                    
+                    <div class="tech-grid">
+                        <div class="tech-card">
+                            <h4>時系列分析</h4>
+                            <ul>
+                                <li>LSTM ネットワーク</li>
+                                <li>時系列予測</li>
+                                <li>トレンド分析</li>
+                                <li>季節性分析</li>
+                            </ul>
+                        </div>
+                        <div class="tech-card">
+                            <h4>リスク予測</h4>
+                            <ul>
+                                <li>リスクスコアリング</li>
+                                <li>脆弱性予測</li>
+                                <li>攻撃確率計算</li>
+                                <li>影響度予測</li>
+                            </ul>
+                        </div>
+                        <div class="tech-card">
+                            <h4>脅威インテリジェンス</h4>
+                            <ul>
+                                <li>脅威フィード分析</li>
+                                <li>攻撃パターン予測</li>
+                                <li>APT 検出</li>
+                                <li>ゼロデイ攻撃予測</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>3. 自動化インシデントレスポンス</h2>
+                
+                <div class="subsection">
+                    <h3>3.1 SOAR (Security Orchestration, Automation and Response)</h3>
+                    <p>セキュリティオーケストレーションと自動化による迅速なインシデント対応を実現します。</p>
+                    
+                    <div class="code-block">
+// SOAR システム
+class SOARPlatform {
+    constructor() {
+        this.playbooks = new Map();
+        this.integrations = new Map();
+        this.automationEngine = new AutomationEngine();
+    }
+    
+    async createPlaybook(playbookConfig) {
+        const playbook = {
+            id: playbookConfig.id,
+            name: playbookConfig.name,
+            triggers: playbookConfig.triggers,
+            actions: playbookConfig.actions,
+            conditions: playbookConfig.conditions
+        };
+        
+        this.playbooks.set(playbook.id, playbook);
+        return playbook;
+    }
+    
+    async executePlaybook(playbookId, incident) {
+        const playbook = this.playbooks.get(playbookId);
+        
+        if (await this.evaluateConditions(playbook.conditions, incident)) {
+            const results = [];
+            
+            for (const action of playbook.actions) {
+                const result = await this.executeAction(action, incident);
+                results.push(result);
+            }
+            
+            return {
+                playbookId: playbookId,
+                incidentId: incident.id,
+                results: results,
+                timestamp: new Date().toISOString()
+            };
+        }
+        
+        return null;
+    }
+}
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>3.2 自動修復システム</h3>
+                    <p>検出された脅威に対して自動的に修復アクションを実行します。</p>
+                    
+                    <div class="tech-grid">
+                        <div class="tech-card">
+                            <h4>エンドポイント修復</h4>
+                            <ul>
+                                <li>マルウェア隔離</li>
+                                <li>プロセス終了</li>
+                                <li>ファイル削除</li>
+                                <li>レジストリ修復</li>
+                            </ul>
+                        </div>
+                        <div class="tech-card">
+                            <h4>ネットワーク修復</h4>
+                            <ul>
+                                <li>IP ブロック</li>
+                                <li>ポート閉鎖</li>
+                                <li>トラフィック制限</li>
+                                <li>VPN 切断</li>
+                            </ul>
+                        </div>
+                        <div class="tech-card">
+                            <h4>アカウント修復</h4>
+                            <ul>
+                                <li>アカウント無効化</li>
+                                <li>パスワードリセット</li>
+                                <li>セッション終了</li>
+                                <li>権限削除</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>4. 脅威インテリジェンス統合</h2>
+                
+                <div class="subsection">
+                    <h3>4.1 脅威フィード統合</h3>
+                    <p>複数の脅威インテリジェンスソースを統合し、包括的な脅威分析を提供します。</p>
+                    
+                    <div class="code-block">
+// 脅威インテリジェンス統合システム
+class ThreatIntelligenceIntegration {
+    constructor() {
+        this.feeds = new Map();
+        this.iocDatabase = new IOCDatabase();
+        this.correlationEngine = new CorrelationEngine();
+    }
+    
+    async addThreatFeed(feedConfig) {
+        const feed = {
+            id: feedConfig.id,
+            name: feedConfig.name,
+            url: feedConfig.url,
+            apiKey: feedConfig.apiKey,
+            format: feedConfig.format,
+            updateInterval: feedConfig.updateInterval
+        };
+        
+        this.feeds.set(feed.id, feed);
+        await this.updateFeed(feed.id);
+        
+        setInterval(() => {
+            this.updateFeed(feed.id);
+        }, feed.updateInterval);
+        
+        return feed;
+    }
+    
+    async correlateWithInternalData(iocs) {
+        const correlations = [];
+        
+        for (const ioc of iocs) {
+            const matches = await this.findMatches(ioc);
+            
+            if (matches.length > 0) {
+                correlations.push({
+                    ioc: ioc,
+                    matches: matches,
+                    riskScore: this.calculateRiskScore(ioc, matches)
+                });
+            }
+        }
+        
+        return correlations;
+    }
+}
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>4.2 脅威ハンティング</h3>
+                    <p>プロアクティブな脅威ハンティング機能を提供し、隠れた脅威を発見します。</p>
+                    
+                    <div class="tech-grid">
+                        <div class="tech-card">
+                            <h4>ハンティング手法</h4>
+                            <ul>
+                                <li>IOC ベースハンティング</li>
+                                <li>行動ベースハンティング</li>
+                                <li>統計的ハンティング</li>
+                                <li>機械学習ハンティング</li>
+                            </ul>
+                        </div>
+                        <div class="tech-card">
+                            <h4>検索機能</h4>
+                            <ul>
+                                <li>高度検索クエリ</li>
+                                <li>時系列検索</li>
+                                <li>相関検索</li>
+                                <li>パターン検索</li>
+                            </ul>
+                        </div>
+                        <div class="tech-card">
+                            <h4>分析ツール</h4>
+                            <ul>
+                                <li>データ可視化</li>
+                                <li>タイムライン分析</li>
+                                <li>ネットワーク分析</li>
+                                <li>プロセス分析</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>5. セキュリティ分析・レポート</h2>
+                
+                <div class="subsection">
+                    <h3>5.1 リアルタイム分析ダッシュボード</h3>
+                    <p>セキュリティ状況をリアルタイムで可視化し、意思決定を支援します。</p>
+                    
+                    <div class="code-block">
+// 分析ダッシュボードシステム
+class SecurityAnalyticsDashboard {
+    constructor() {
+        this.dataSources = new Map();
+        this.visualizationEngine = new VisualizationEngine();
+        this.alertManager = new AlertManager();
+    }
+    
+    async generateSecurityMetrics() {
+        const metrics = {
+            threatLevel: await this.calculateThreatLevel(),
+            incidentCount: await this.getIncidentCount(),
+            responseTime: await this.getAverageResponseTime(),
+            falsePositiveRate: await this.getFalsePositiveRate(),
+            coverageRate: await this.getCoverageRate()
+        };
+        
+        return metrics;
+    }
+    
+    async createCustomReport(reportConfig) {
+        const report = {
+            id: reportConfig.id,
+            name: reportConfig.name,
+            dataSources: reportConfig.dataSources,
+            filters: reportConfig.filters,
+            visualizations: reportConfig.visualizations
+        };
+        
+        const data = await this.collectReportData(report);
+        const visualizations = await this.generateVisualizations(data, report.visualizations);
+        
+        return {
+            reportId: report.id,
+            data: data,
+            visualizations: visualizations,
+            generatedAt: new Date().toISOString()
+        };
+    }
+}
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>5.2 予測分析レポート</h3>
+                    <p>機械学習を活用した予測分析により、将来の脅威を予測します。</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>分析タイプ</th>
+                                <th>予測期間</th>
+                                <th>精度</th>
+                                <th>更新頻度</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>脅威トレンド予測</td>
+                                <td>30日</td>
+                                <td>85%</td>
+                                <td>日次</td>
+                            </tr>
+                            <tr>
+                                <td>攻撃パターン予測</td>
+                                <td>7日</td>
+                                <td>78%</td>
+                                <td>時間単位</td>
+                            </tr>
+                            <tr>
+                                <td>脆弱性リスク予測</td>
+                                <td>90日</td>
+                                <td>92%</td>
+                                <td>週次</td>
+                            </tr>
+                            <tr>
+                                <td>インシデント発生予測</td>
+                                <td>24時間</td>
+                                <td>80%</td>
+                                <td>リアルタイム</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>6. 統合・連携機能</h2>
+                
+                <div class="subsection">
+                    <h3>6.1 外部システム統合</h3>
+                    <p>既存のセキュリティシステムとの統合により、包括的な防御を実現します。</p>
+                    
+                    <div class="tech-grid">
+                        <div class="tech-card">
+                            <h4>SIEM 統合</h4>
+                            <ul>
+                                <li>Splunk Enterprise Security</li>
+                                <li>IBM QRadar</li>
+                                <li>Microsoft Sentinel</li>
+                                <li>ELK Stack</li>
+                            </ul>
+                        </div>
+                        <div class="tech-card">
+                            <h4>EDR/XDR 統合</h4>
+                            <ul>
+                                <li>CrowdStrike Falcon</li>
+                                <li>Carbon Black</li>
+                                <li>SentinelOne</li>
+                                <li>Microsoft Defender</li>
+                            </ul>
+                        </div>
+                        <div class="tech-card">
+                            <h4>ネットワーク統合</h4>
+                            <ul>
+                                <li>Palo Alto Networks</li>
+                                <li>Cisco FirePOWER</li>
+                                <li>Fortinet FortiGate</li>
+                                <li>Check Point</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>6.2 API 統合</h3>
+                    <p>RESTful API と Webhook による柔軟な統合機能を提供します。</p>
+                    
+                    <div class="code-block">
+// API 統合システム
+class APIIntegrationSystem {
+    constructor() {
+        this.apiEndpoints = new Map();
+        this.webhookHandlers = new Map();
+        this.authenticationManager = new AuthenticationManager();
+    }
+    
+    async registerAPIEndpoint(endpointConfig) {
+        const endpoint = {
+            id: endpointConfig.id,
+            name: endpointConfig.name,
+            url: endpointConfig.url,
+            method: endpointConfig.method,
+            authentication: endpointConfig.authentication,
+            rateLimit: endpointConfig.rateLimit
+        };
+        
+        this.apiEndpoints.set(endpoint.id, endpoint);
+        return endpoint;
+    }
+    
+    async sendWebhook(webhookId, event, data) {
+        const webhook = this.webhookHandlers.get(webhookId);
+        
+        if (webhook && webhook.events.includes(event)) {
+            const payload = {
+                event: event,
+                data: data,
+                timestamp: new Date().toISOString(),
+                signature: await this.generateSignature(data, webhook.authentication)
+            };
+            
+            return await this.postWebhook(webhook.url, payload);
+        }
+        
+        return null;
+    }
+}
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>7. セキュリティ・コンプライアンス</h2>
+                
+                <div class="subsection">
+                    <h3>7.1 システムセキュリティ</h3>
+                    <p>サイバーセキュリティシステム自体のセキュリティを確保するための包括的な対策を実装します。</p>
+                    
+                    <div class="warning">
+                        <strong>セキュリティ要件：</strong>
+                        <ul>
+                            <li>多要素認証 (MFA) 必須</li>
+                            <li>ロールベースアクセス制御 (RBAC)</li>
+                            <li>データ暗号化 (保存時・転送時)</li>
+                            <li>監査ログの完全記録</li>
+                            <li>定期的なセキュリティ監査</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>7.2 コンプライアンス対応</h3>
+                    <p>主要なセキュリティ規格・フレームワークへの対応を提供します。</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>規格・フレームワーク</th>
+                                <th>対応レベル</th>
+                                <th>自動化レベル</th>
+                                <th>レポート機能</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ISO 27001</td>
+                                <td>完全対応</td>
+                                <td>高</td>
+                                <td>自動生成</td>
+                            </tr>
+                            <tr>
+                                <td>NIST Cybersecurity Framework</td>
+                                <td>完全対応</td>
+                                <td>高</td>
+                                <td>自動生成</td>
+                            </tr>
+                            <tr>
+                                <td>MITRE ATT&CK</td>
+                                <td>完全対応</td>
+                                <td>高</td>
+                                <td>自動生成</td>
+                            </tr>
+                            <tr>
+                                <td>PCI DSS</td>
+                                <td>完全対応</td>
+                                <td>中</td>
+                                <td>半自動</td>
+                            </tr>
+                            <tr>
+                                <td>GDPR</td>
+                                <td>対応</td>
+                                <td>中</td>
+                                <td>半自動</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>8. 運用・保守</h2>
+                
+                <div class="subsection">
+                    <h3>8.1 システム要件</h3>
+                    <p>サイバーセキュリティシステムの運用に必要な技術要件を定義します。</p>
+                    
+                    <div class="tech-grid">
+                        <div class="tech-card">
+                            <h4>ハードウェア要件</h4>
+                            <ul>
+                                <li>CPU: 64コア以上</li>
+                                <li>RAM: 256GB以上</li>
+                                <li>ストレージ: 50TB SSD以上</li>
+                                <li>ネットワーク: 100Gbps以上</li>
+                            </ul>
+                        </div>
+                        <div class="tech-card">
+                            <h4>ソフトウェア要件</h4>
+                            <ul>
+                                <li>OS: Ubuntu 22.04 LTS</li>
+                                <li>Kubernetes 1.28+</li>
+                                <li>TensorFlow 2.15+</li>
+                                <li>Elasticsearch 8.11+</li>
+                            </ul>
+                        </div>
+                        <div class="tech-card">
+                            <h4>ネットワーク要件</h4>
+                            <ul>
+                                <li>冗長化ネットワーク</li>
+                                <li>VPN 接続</li>
+                                <li>負荷分散</li>
+                                <li>DMZ 環境</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>8.2 監視・メンテナンス</h3>
+                    <p>システムの健全性を確保するための包括的な監視・メンテナンス機能を提供します。</p>
+                    
+                    <div class="success">
+                        <strong>監視・メンテナンス機能：</strong>
+                        <ul>
+                            <li>24/7 システム監視</li>
+                            <li>自動障害検出・復旧</li>
+                            <li>パフォーマンス最適化</li>
+                            <li>セキュリティパッチ管理</li>
+                            <li>容量計画・拡張</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>9. 将来拡張計画</h2>
+                
+                <div class="subsection">
+                    <h3>9.1 次世代AI 統合</h3>
+                    <p>最新の人工知能技術を活用した高度なセキュリティ機能の開発計画です。</p>
+                    
+                    <div class="tech-grid">
+                        <div class="tech-card">
+                            <h4>大規模言語モデル</h4>
+                            <ul>
+                                <li>自然言語脅威分析</li>
+                                <li>自動レポート生成</li>
+                                <li>チャットボット支援</li>
+                                <li>脅威情報解析</li>
+                            </ul>
+                        </div>
+                        <div class="tech-card">
+                            <h4>量子機械学習</h4>
+                            <ul>
+                                <li>量子アルゴリズム</li>
+                                <li>高速脅威検出</li>
+                                <li>暗号化最適化</li>
+                                <li>量子セキュリティ</li>
+                            </ul>
+                        </div>
+                        <div class="tech-card">
+                            <h4>フェデレーテッド学習</h4>
+                            <ul>
+                                <li>分散学習</li>
+                                <li>プライバシー保護</li>
+                                <li>協調学習</li>
+                                <li>モデル共有</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>9.2 量子セキュリティ</h3>
+                    <p>量子コンピューティング時代に対応したセキュリティ機能の開発計画です。</p>
+                    
+                    <div class="highlight">
+                        <strong>量子セキュリティ計画：</strong>
+                        <ul>
+                            <li>量子暗号化 (QKD)</li>
+                            <li>後量子暗号</li>
+                            <li>量子乱数生成</li>
+                            <li>量子認証</li>
+                            <li>量子脅威検出</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+</body>
+</html> 
+

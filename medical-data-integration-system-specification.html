@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 医療データ統合管理システム 技術仕様書</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333333;
+            line-height: 1.6;
+            font-size: 16px;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 50px 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 30px;
+        }
+        
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+            color: #2c3e50;
+            text-align: center;
+        }
+        
+        .subsection-title {
+            font-size: 1.5rem;
+            margin: 30px 0 20px 0;
+            font-weight: 600;
+            color: #2c3e50;
+            border-left: 4px solid #667eea;
+            padding-left: 15px;
+        }
+        
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .spec-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .spec-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .spec-table tr:nth-child(even) {
+            background: rgba(102, 126, 234, 0.05);
+        }
+        
+        .tech-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .tech-list li {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 15px;
+            margin: 5px 0;
+            border-radius: 20px;
+            display: inline-block;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .architecture-diagram {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .back-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 500;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5rem; }
+            .section-title { font-size: 1.8rem; }
+            .container { padding: 30px 20px; }
+            .content-section { padding: 30px 25px; }
+        }
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #e74c3c;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .back-button:hover {
+            background: #c0392b;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <a href="job-agent-portfolio-submission.html" class="back-button">← に戻る</a>
+    <div class="header">
+        <h1> 医療データ統合管理システム 技術仕様書</h1>
+        <p>AI駆動型医療データ統合・分析・管理システムの詳細技術仕様</p>
+    </div>
+    
+    <div class="container">
+        <div class="content-section">
+            <h2 class="section-title">1. システム概要</h2>
+            
+            <h3 class="subsection-title">1.1 システム目的</h3>
+            <p>医療データ統合管理システムは、複数の医療機関・システムから分散している医療データを統合し、AI技術を活用して分析・管理するシステムです。患者の包括的な医療情報を一元管理し、医療の質向上と効率化を実現します。</p>
+            
+            <h3 class="subsection-title">1.2 設計思想</h3>
+            <h4>1.2.1 医療データ統合設計思想</h4>
+            <ul>
+                <li><strong>データ統合:</strong> 多様な医療データソースの統合・一元管理</li>
+                <li><strong>リアルタイム同期:</strong> 24時間365日の継続的データ同期</li>
+                <li><strong>AI分析:</strong> AIによる医療データ分析・洞察提供</li>
+                <li><strong>統合管理:</strong> 患者データ・医療情報の統合管理</li>
+            </ul>
+            
+            <h4>1.2.2 AI・機械学習設計思想</h4>
+            <ul>
+                <li><strong>データ分析:</strong> 複雑な医療データパターンを継続的に学習・理解</li>
+                <li><strong>異常検知:</strong> 既知・未知の医療異常を自動検知</li>
+                <li><strong>予測的分析:</strong> 医療データパターンを予測し先制的分析を実現</li>
+                <li><strong>自動分析:</strong> AIは医療チームの判断を支援し、データ分析を実現</li>
+            </ul>
+            
+            <h4>1.2.3 システム設計思想</h4>
+            <ul>
+                <li><strong>高可用性:</strong> 24時間365日の継続的な稼働を実現</li>
+                <li><strong>低遅延性:</strong> データ統合から分析までの超高速処理</li>
+                <li><strong>データ統合:</strong> 多様な医療データソースからの情報統合</li>
+                <li><strong>スケーラビリティ:</strong> 大規模医療データ処理に対応する柔軟な拡張性</li>
+            </ul>
+            
+            <h4>1.2.4 運用設計思想</h4>
+            <ul>
+                <li><strong>自動化:</strong> データ統合プロセスの自動化により、医療チームが患者ケアに集中</li>
+                <li><strong>リアルタイム対応:</strong> 医療データへの即座の分析対応を実現</li>
+                <li><strong>品質監視:</strong> データ統合品質の継続的監視と改善</li>
+                <li><strong>安全性確保:</strong> 安全な医療データ統合システムの運用</li>
+            </ul>
+            
+            <h3 class="subsection-title">1.3 主要機能</h3>
+            <ul>
+                <li>多様な医療データ統合</li>
+                <li>AI駆動データ分析</li>
+                <li>患者360度ビュー</li>
+                <li>リアルタイムデータ同期</li>
+                <li>医療品質指標管理</li>
+                <li>予測分析・リスク評価</li>
+            </ul>
+            
+            <h3 class="subsection-title">1.3 性能要件</h3>
+            <table class="spec-table">
+                <tr>
+                    <th>項目</th>
+                    <th>要件</th>
+                    <th>目標値</th>
+                </tr>
+                <tr>
+                    <td>データ処理速度</td>
+                    <td>1TB/時間</td>
+                    <td>5TB/時間</td>
+                </tr>
+                <tr>
+                    <td>クエリ応答時間</td>
+                    <td>5秒以下</td>
+                    <td>1秒以下</td>
+                </tr>
+                <tr>
+                    <td>データ整合性</td>
+                    <td>99.9%以上</td>
+                    <td>99.99%</td>
+                </tr>
+                <tr>
+                    <td>同時ユーザー数</td>
+                    <td>1,000ユーザー</td>
+                    <td>10,000ユーザー</td>
+                </tr>
+                <tr>
+                    <td>可用性</td>
+                    <td>99.9%以上</td>
+                    <td>99.99%</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">2. 技術要件</h2>
+            
+            <h3 class="subsection-title">2.1 システム要件</h3>
+            <table class="spec-table">
+                <tr>
+                    <th>項目</th>
+                    <th>最小要件</th>
+                    <th>推奨要件</th>
+                </tr>
+                <tr>
+                    <td>CPU</td>
+                    <td>16コア以上</td>
+                    <td>32コア以上</td>
+                </tr>
+                <tr>
+                    <td>メモリ</td>
+                    <td>64GB以上</td>
+                    <td>128GB以上</td>
+                </tr>
+                <tr>
+                    <td>ストレージ</td>
+                    <td>10TB SSD</td>
+                    <td>50TB NVMe SSD</td>
+                </tr>
+                <tr>
+                    <td>ネットワーク</td>
+                    <td>10Gbps</td>
+                    <td>25Gbps</td>
+                </tr>
+                <tr>
+                    <td>GPU</td>
+                    <td>NVIDIA A100</td>
+                    <td>NVIDIA H100</td>
+                </tr>
+            </table>
+            
+            <h3 class="subsection-title">2.2 ソフトウェア要件</h3>
+            <h4>バックエンド技術</h4>
+            <ul class="tech-list">
+                <li>Python 3.10+</li>
+                <li>FastAPI</li>
+                <li>Django</li>
+                <li>Apache Spark</li>
+                <li>Apache Kafka</li>
+                <li>PostgreSQL</li>
+            </ul>
+            
+            <h4>AI/機械学習</h4>
+            <ul class="tech-list">
+                <li>TensorFlow 2.x</li>
+                <li>PyTorch</li>
+                <li>Scikit-learn</li>
+                <li>Keras</li>
+                <li>OpenCV</li>
+                <li>NLTK</li>
+            </ul>
+            
+            <h4>データ処理技術</h4>
+            <ul class="tech-list">
+                <li>Apache Spark</li>
+                <li>Apache Flink</li>
+                <li>Apache Kafka</li>
+                <li>Elasticsearch</li>
+                <li>Redis</li>
+                <li>MongoDB</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">3. システムアーキテクチャ</h2>
+            
+            <h3 class="subsection-title">3.1 全体アーキテクチャ</h3>
+            <div class="architecture-diagram">
+                <h4> データレイクアーキテクチャ</h4>
+                <p>データ収集層 → データ処理層 → データレイク層 → AI分析層 → 可視化層</p>
+            </div>
+            
+            <h3 class="subsection-title">3.2 コンポーネント構成</h3>
+            <table class="spec-table">
+                <tr>
+                    <th>コンポーネント</th>
+                    <th>役割</th>
+                    <th>技術スタック</th>
+                </tr>
+                <tr>
+                    <td>データ収集エージェント</td>
+                    <td>多様な医療システムからのデータ収集</td>
+                    <td>Apache Kafka, ETL, API Gateway</td>
+                </tr>
+                <tr>
+                    <td>データ処理エンジン</td>
+                    <td>大規模データの並列処理</td>
+                    <td>Apache Spark, Apache Flink</td>
+                </tr>
+                <tr>
+                    <td>データレイク</td>
+                    <td>構造化・非構造化データの統合保存</td>
+                    <td>HDFS, S3, Delta Lake</td>
+                </tr>
+                <tr>
+                    <td>AI分析エンジン</td>
+                    <td>医療データのAI分析・予測</td>
+                    <td>TensorFlow, PyTorch, Scikit-learn</td>
+                </tr>
+                <tr>
+                    <td>可視化ダッシュボード</td>
+                    <td>医療データの可視化・レポート</td>
+                    <td>Grafana, Tableau, D3.js</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">4. 実装詳細</h2>
+            
+            <h3 class="subsection-title">4.1 データ統合モジュール</h3>
+            <h4>ETL処理</h4>
+            <ul>
+                <li><strong>データ抽出:</strong> 多様な医療システムからのデータ抽出</li>
+                <li><strong>データ変換:</strong> 標準化・正規化・クレンジング</li>
+                <li><strong>データ読み込み:</strong> データレイクへの効率的な読み込み</li>
+                <li><strong>データ品質管理:</strong> データ品質の自動チェック・修正</li>
+            </ul>
+            
+            <h4>リアルタイム処理</h4>
+            <ul>
+                <li><strong>ストリーミング処理:</strong> Apache Kafka、Apache Flink</li>
+                <li><strong>イベント駆動処理:</strong> リアルタイムイベント処理</li>
+                <li><strong>データ同期:</strong> 複数システム間のデータ同期</li>
+                <li><strong>エラー処理:</strong> データ処理エラーの自動復旧</li>
+            </ul>
+            
+            <h3 class="subsection-title">4.2 AI分析モジュール</h3>
+            <h4>予測分析アルゴリズム</h4>
+            <ul>
+                <li><strong>時系列分析:</strong> LSTM、GRU、Transformer</li>
+                <li><strong>異常検知:</strong> Isolation Forest、One-Class SVM</li>
+                <li><strong>クラスタリング:</strong> K-means、DBSCAN、Hierarchical</li>
+                <li><strong>分類・回帰:</strong> Random Forest、XGBoost、LightGBM</li>
+            </ul>
+            
+            <h4>医療特化分析</h4>
+            <ul>
+                <li><strong>疾患予測:</strong> 患者の疾患リスク予測</li>
+                <li><strong>治療効果分析:</strong> 治療法の効果比較・分析</li>
+                <li><strong>薬物相互作用:</strong> 処方薬の相互作用分析</li>
+                <li><strong>医療品質指標:</strong> 医療品質の定量化・監視</li>
+            </ul>
+            
+            <h3 class="subsection-title">4.3 データ管理モジュール</h3>
+            <h4>データガバナンス</h4>
+            <ul>
+                <li><strong>データカタログ:</strong> メタデータ管理・検索</li>
+                <li><strong>データライネージ:</strong> データの流れ追跡</li>
+                <li><strong>データ品質監視:</strong> データ品質の継続的監視</li>
+                <li><strong>アクセス制御:</strong> ロールベースアクセス制御</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">5. セキュリティ要件</h2>
+            
+            <h3 class="subsection-title">5.1 データ保護</h3>
+            <ul>
+                <li><strong>暗号化:</strong> AES-256暗号化（転送時・保存時）</li>
+                <li><strong>認証:</strong> 多要素認証（MFA）、SSO</li>
+                <li><strong>認可:</strong> ロールベースアクセス制御（RBAC）</li>
+                <li><strong>監査:</strong> 全データアクセスの詳細ログ記録</li>
+            </ul>
+            
+            <h3 class="subsection-title">5.2 コンプライアンス</h3>
+            <ul>
+                <li><strong>HIPAA準拠:</strong> 米国医療保険の携行性と責任に関する法律</li>
+                <li><strong>GDPR準拠:</strong> 欧州一般データ保護規則</li>
+                <li><strong>ISO 27001:</strong> 情報セキュリティマネジメントシステム</li>
+                <li><strong>JIS Q 27001:</strong> 日本工業規格情報セキュリティ</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">6. 運用要件</h2>
+            
+            <h3 class="subsection-title">6.1 監視・アラート</h3>
+            <table class="spec-table">
+                <tr>
+                    <th>監視項目</th>
+                    <th>閾値</th>
+                    <th>対応</th>
+                </tr>
+                <tr>
+                    <td>CPU使用率</td>
+                    <td>85%以上</td>
+                    <td>スケールアウト検討</td>
+                </tr>
+                <tr>
+                    <td>メモリ使用率</td>
+                    <td>90%以上</td>
+                    <td>メモリ増設</td>
+                </tr>
+                <tr>
+                    <td>ストレージ使用率</td>
+                    <td>90%以上</td>
+                    <td>ストレージ拡張</td>
+                </tr>
+                <tr>
+                    <td>データ処理遅延</td>
+                    <td>30分以上</td>
+                    <td>処理最適化</td>
+                </tr>
+            </table>
+            
+            <h3 class="subsection-title">6.2 バックアップ・復旧</h3>
+            <ul>
+                <li><strong>バックアップ頻度:</strong> 時間次（差分）、日次（フル）</li>
+                <li><strong>保持期間:</strong> 7年間（医療データ法規制）</li>
+                <li><strong>復旧時間目標（RTO）:</strong> 4時間以内</li>
+                <li><strong>復旧ポイント目標（RPO）:</strong> 1時間以内</li>
+            </ul>
+            
+            <h3 class="subsection-title">6.3 パフォーマンス要件</h3>
+            <ul>
+                <li><strong>データ処理速度:</strong> 1TB/時間以上の処理能力</li>
+                <li><strong>クエリ応答時間:</strong> 複雑クエリでも5秒以内</li>
+                <li><strong>同時ユーザー数:</strong> 10,000ユーザー以上</li>
+                <li><strong>データ保持期間:</strong> 7年間</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">7. 開発・テスト</h2>
+            
+            <h3 class="subsection-title">7.1 開発環境</h3>
+            <ul>
+                <li><strong>IDE:</strong> PyCharm、VS Code、IntelliJ IDEA</li>
+                <li><strong>バージョン管理:</strong> Git、GitHub、GitLab</li>
+                <li><strong>CI/CD:</strong> Jenkins、GitHub Actions、GitLab CI</li>
+                <li><strong>コンテナ:</strong> Docker、Docker Compose、Kubernetes</li>
+            </ul>
+            
+            <h3 class="subsection-title">7.2 テスト戦略</h3>
+            <ul>
+                <li><strong>単体テスト:</strong> pytest、coverage 90%以上</li>
+                <li><strong>統合テスト:</strong> APIテスト、データベーステスト</li>
+                <li><strong>性能テスト:</strong> JMeter、Locust、Artillery</li>
+                <li><strong>セキュリティテスト:</strong> OWASP ZAP、Nessus、Penetration Test</li>
+                <li><strong>医療規制テスト:</strong> HIPAA、GDPR準拠テスト</li>
+            </ul>
+        </div>
+        
+        
+    </div>
+</body>
+</html>
+
+

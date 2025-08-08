@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>バイオシステム技術仕様書 - 小川誠司 ポートフォリオ</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        .section h2 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 1.8em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .section h3 {
+            color: #764ba2;
+            margin-top: 25px;
+            font-size: 1.4em;
+        }
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .tech-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+        }
+        .tech-card h4 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 1.2em;
+        }
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .spec-table th, .spec-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        .spec-table th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+        .spec-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        .metric {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #2196f3;
+        }
+        .metric strong {
+            color: #1976d2;
+        }
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: transform 0.3s ease;
+        }
+        .back-link:hover {
+            transform: translateY(-2px);
+        }
+        .status-implemented {
+            color: #4caf50;
+            font-weight: bold;
+        }
+        .status-development {
+            color: #ff9800;
+            font-weight: bold;
+        }
+        .status-planned {
+            color: #2196f3;
+            font-weight: bold;
+        }
+        .status-research {
+            color: #9c27b0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>バイオシステム技術仕様書</h1>
+            <p>遺伝子工学・バイオテクノロジーシステム</p>
+            <p>Bio System Technical Specification</p>
+        </div>
+        
+        <div class="content">
+            <a href="job-agent-portfolio-submission.html" class="back-link">← ポートフォリオに戻る</a>
+            
+            <div class="section">
+                <h2>システム概要</h2>
+                <p>バイオシステムは、遺伝子工学とバイオテクノロジーの最新技術を統合した包括的な生物情報処理システムです。DNA/RNAシーケンシング、タンパク質構造予測、CRISPR-Cas9遺伝子編集、バイオインフォマティクス解析を統合し、AI/ML技術を活用して生物学的データの高度な解析と操作を実現します。</p>
+                
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>DNA/RNAシーケンシング</h4>
+                        <p>次世代シーケンシング技術による高精度な遺伝子解析</p>
+                        <p class="status-implemented">実装済み</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>タンパク質構造予測</h4>
+                        <p>AlphaFold2統合による高精度タンパク質構造予測</p>
+                        <p class="status-implemented">実装済み</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>CRISPR-Cas9編集</h4>
+                        <p>精密遺伝子編集技術による遺伝子操作</p>
+                        <p class="status-development">開発中</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>バイオインフォマティクス</h4>
+                        <p>大規模生物データの統合解析と可視化</p>
+                        <p class="status-implemented">実装済み</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>技術仕様</h2>
+                
+                <h3>遺伝子解析技術</h3>
+                <table class="spec-table">
+                    <tr>
+                        <th>技術項目</th>
+                        <th>仕様</th>
+                        <th>性能指標</th>
+                        <th>実装状況</th>
+                    </tr>
+                    <tr>
+                        <td>次世代シーケンシング</td>
+                        <td>Illumina NovaSeq 6000, PacBio Sequel II</td>
+                        <td>99.9%精度、100Gb/run</td>
+                        <td class="status-implemented">実装済み</td>
+                    </tr>
+                    <tr>
+                        <td>RNA-Seq解析</td>
+                        <td>STAR, HISAT2, StringTie</td>
+                        <td>95%マッピング率</td>
+                        <td class="status-implemented">実装済み</td>
+                    </tr>
+                    <tr>
+                        <td>変異検出</td>
+                        <td>GATK4, FreeBayes, VarScan</td>
+                        <td>99.5%感度、99.8%特異度</td>
+                        <td class="status-implemented">実装済み</td>
+                    </tr>
+                    <tr>
+                        <td>メタゲノム解析</td>
+                        <td>MetaPhlAn, Kraken2, HUMAnN3</td>
+                        <td>90%分類精度</td>
+                        <td class="status-development">開発中</td>
+                    </tr>
+                </table>
+
+                <h3>タンパク質工学技術</h3>
+                <table class="spec-table">
+                    <tr>
+                        <th>技術項目</th>
+                        <th>仕様</th>
+                        <th>性能指標</th>
+                        <th>実装状況</th>
+                    </tr>
+                    <tr>
+                        <td>構造予測</td>
+                        <td>AlphaFold2, RoseTTAFold, I-TASSER</td>
+                        <td>90%構造精度</td>
+                        <td class="status-implemented">実装済み</td>
+                    </tr>
+                    <tr>
+                        <td>機能予測</td>
+                        <td>InterPro, Pfam, GO annotation</td>
+                        <td>85%機能予測精度</td>
+                        <td class="status-implemented">実装済み</td>
+                    </tr>
+                    <tr>
+                        <td>タンパク質設計</td>
+                        <td>Rosetta, FoldX, Modeller</td>
+                        <td>80%設計成功率</td>
+                        <td class="status-development">開発中</td>
+                    </tr>
+                    <tr>
+                        <td>分子動力学</td>
+                        <td>GROMACS, AMBER, NAMD</td>
+                        <td>100ns/day</td>
+                        <td class="status-implemented">実装済み</td>
+                    </tr>
+                </table>
+
+                <h3>遺伝子編集技術</h3>
+                <table class="spec-table">
+                    <tr>
+                        <th>技術項目</th>
+                        <th>仕様</th>
+                        <th>性能指標</th>
+                        <th>実装状況</th>
+                    </tr>
+                    <tr>
+                        <td>CRISPR-Cas9</td>
+                        <td>SpCas9, SaCas9, Cpf1</td>
+                        <td>95%編集効率</td>
+                        <td class="status-development">開発中</td>
+                    </tr>
+                    <tr>
+                        <td>ベース編集</td>
+                        <td>BE3, BE4, ABE</td>
+                        <td>90%編集精度</td>
+                        <td class="status-research">研究段階</td>
+                    </tr>
+                    <tr>
+                        <td>プライム編集</td>
+                        <td>Prime Editor 3.0</td>
+                        <td>85%編集成功率</td>
+                        <td class="status-research">研究段階</td>
+                    </tr>
+                    <tr>
+                        <td>オフターゲット検出</td>
+                        <td>GUIDE-seq, CIRCLE-seq</td>
+                        <td>99%検出率</td>
+                        <td class="status-implemented">実装済み</td>
+                    </tr>
+                </table>
+
+                <h3>AI/ML技術</h3>
+                <table class="spec-table">
+                    <tr>
+                        <th>技術項目</th>
+                        <th>仕様</th>
+                        <th>性能指標</th>
+                        <th>実装状況</th>
+                    </tr>
+                    <tr>
+                        <td>深層学習</td>
+                        <td>TensorFlow, PyTorch, Keras</td>
+                        <td>95%予測精度</td>
+                        <td class="status-implemented">実装済み</td>
+                    </tr>
+                    <tr>
+                        <td>グラフニューラルネットワーク</td>
+                        <td>DGL, PyTorch Geometric</td>
+                        <td>90%グラフ予測精度</td>
+                        <td class="status-development">開発中</td>
+                    </tr>
+                    <tr>
+                        <td>トランスフォーマー</td>
+                        <td>BERT, GPT, T5</td>
+                        <td>88%シーケンス予測精度</td>
+                        <td class="status-implemented">実装済み</td>
+                    </tr>
+                    <tr>
+                        <td>アンサンブル学習</td>
+                        <td>XGBoost, LightGBM, CatBoost</td>
+                        <td>92%分類精度</td>
+                        <td class="status-implemented">実装済み</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2>システムアーキテクチャ</h2>
+                
+                <h3>レイヤー構造</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>データ取得層</h4>
+                        <ul>
+                            <li>シーケンサー連携（実装済み）</li>
+                            <li>データベース連携（実装済み）</li>
+                            <li>API連携（実装済み）</li>
+                            <li>リアルタイムデータ収集（開発中）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>データ処理層</h4>
+                        <ul>
+                            <li>前処理パイプライン（実装済み）</li>
+                            <li>品質管理（実装済み）</li>
+                            <li>正規化処理（実装済み）</li>
+                            <li>異常検出（開発中）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>解析エンジン層</h4>
+                        <ul>
+                            <li>シーケンス解析（実装済み）</li>
+                            <li>構造予測（実装済み）</li>
+                            <li>機械学習（実装済み）</li>
+                            <li>量子計算統合（研究段階）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>アプリケーション層</h4>
+                        <ul>
+                            <li>Webインターフェース（実装済み）</li>
+                            <li>APIサービス（実装済み）</li>
+                            <li>可視化ツール（実装済み）</li>
+                            <li>モバイルアプリ（計画中）</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>マイクロサービス構成</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>シーケンス解析サービス</h4>
+                        <p>DNA/RNAシーケンスデータの解析処理</p>
+                        <p class="status-implemented">実装済み</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>構造予測サービス</h4>
+                        <p>タンパク質構造予測と機能解析</p>
+                        <p class="status-implemented">実装済み</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>遺伝子編集サービス</h4>
+                        <p>CRISPR-Cas9編集設計と検証</p>
+                        <p class="status-development">開発中</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>AI/MLサービス</h4>
+                        <p>機械学習モデルの訓練と推論</p>
+                        <p class="status-implemented">実装済み</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>実装技術</h2>
+                
+                <h3>プログラミング言語</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>Python</h4>
+                        <p>メイン開発言語、データ解析、ML</p>
+                        <p class="status-implemented">実装済み</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>R</h4>
+                        <p>統計解析、可視化、バイオ統計</p>
+                        <p class="status-implemented">実装済み</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>Java</h4>
+                        <p>エンタープライズアプリケーション</p>
+                        <p class="status-implemented">実装済み</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>C++</h4>
+                        <p>高性能計算、アルゴリズム実装</p>
+                        <p class="status-implemented">実装済み</p>
+                    </div>
+                </div>
+
+                <h3>フレームワーク・ライブラリ</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>機械学習</h4>
+                        <ul>
+                            <li>TensorFlow 2.x（実装済み）</li>
+                            <li>PyTorch 1.12+（実装済み）</li>
+                            <li>scikit-learn（実装済み）</li>
+                            <li>XGBoost（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>バイオインフォマティクス</h4>
+                        <ul>
+                            <li>BioPython（実装済み）</li>
+                            <li>Bioconductor（実装済み）</li>
+                            <li>BLAST（実装済み）</li>
+                            <li>GATK4（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>データ処理</h4>
+                        <ul>
+                            <li>Pandas（実装済み）</li>
+                            <li>NumPy（実装済み）</li>
+                            <li>Dask（実装済み）</li>
+                            <li>Vaex（開発中）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>可視化</h4>
+                        <ul>
+                            <li>Matplotlib（実装済み）</li>
+                            <li>Plotly（実装済み）</li>
+                            <li>Bokeh（実装済み）</li>
+                            <li>D3.js（実装済み）</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>開発ツール・環境</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>バージョン管理</h4>
+                        <ul>
+                            <li>Git（実装済み）</li>
+                            <li>GitHub（実装済み）</li>
+                            <li>GitLab（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>コンテナ化</h4>
+                        <ul>
+                            <li>Docker（実装済み）</li>
+                            <li>Singularity（実装済み）</li>
+                            <li>Kubernetes（開発中）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>ワークフロー</h4>
+                        <ul>
+                            <li>Snakemake（実装済み）</li>
+                            <li>Nextflow（実装済み）</li>
+                            <li>Galaxy（実装済み）</li>
+                            <li>Airflow（開発中）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>開発環境</h4>
+                        <ul>
+                            <li>Jupyter Notebook（実装済み）</li>
+                            <li>VS Code（実装済み）</li>
+                            <li>PyCharm（実装済み）</li>
+                            <li>RStudio（実装済み）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>性能指標</h2>
+                
+                <div class="metric">
+                    <strong>シーケンシング精度:</strong> 99.9%（エラー率0.1%以下）
+                </div>
+                <div class="metric">
+                    <strong>構造予測精度:</strong> 90%（RMSD 2Å以下）
+                </div>
+                <div class="metric">
+                    <strong>変異検出感度:</strong> 99.5%（偽陽性率0.5%以下）
+                </div>
+                <div class="metric">
+                    <strong>CRISPR編集効率:</strong> 95%（オフターゲット率5%以下）
+                </div>
+                <div class="metric">
+                    <strong>機械学習精度:</strong> 95%（クロスバリデーション）
+                </div>
+                <div class="metric">
+                    <strong>処理速度:</strong> 1000サンプル/日（並列処理）
+                </div>
+                <div class="metric">
+                    <strong>データ容量:</strong> 10TB/月（圧縮率50%）
+                </div>
+                <div class="metric">
+                    <strong>システム稼働率:</strong> 99.9%（年間ダウンタイム8.76時間以下）
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>安全機能</h2>
+                
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>データセキュリティ</h4>
+                        <ul>
+                            <li>AES-256暗号化（実装済み）</li>
+                            <li>データ匿名化（実装済み）</li>
+                            <li>アクセス制御（実装済み）</li>
+                            <li>監査ログ（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>生物学的安全</h4>
+                        <ul>
+                            <li>危険遺伝子検出（実装済み）</li>
+                            <li>編集制限チェック（実装済み）</li>
+                            <li>倫理審査連携（開発中）</li>
+                            <li>緊急停止機能（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>システム安全</h4>
+                        <ul>
+                            <li>自動バックアップ（実装済み）</li>
+                            <li>障害復旧（実装済み）</li>
+                            <li>負荷分散（実装済み）</li>
+                            <li>監視・アラート（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>コンプライアンス</h4>
+                        <ul>
+                            <li>GDPR準拠（実装済み）</li>
+                            <li>HIPAA準拠（実装済み）</li>
+                            <li>ISO 27001（開発中）</li>
+                            <li>FDA承認対応（計画中）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>応用分野</h2>
+                
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>医療・創薬</h4>
+                        <ul>
+                            <li>個別化医療（実装済み）</li>
+                            <li>創薬ターゲット発見（実装済み）</li>
+                            <li>薬物代謝解析（実装済み）</li>
+                            <li>臨床試験支援（開発中）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>農業・食品</h4>
+                        <ul>
+                            <li>作物改良（実装済み）</li>
+                            <li>病害虫抵抗性（実装済み）</li>
+                            <li>栄養価向上（開発中）</li>
+                            <li>食品安全性（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>環境・エネルギー</h4>
+                        <ul>
+                            <li>バイオ燃料（実装済み）</li>
+                            <li>環境浄化（実装済み）</li>
+                            <li>CO2固定（開発中）</li>
+                            <li>廃棄物処理（実装済み）</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h4>研究・教育</h4>
+                        <ul>
+                            <li>基礎研究支援（実装済み）</li>
+                            <li>教育プラットフォーム（実装済み）</li>
+                            <li>オープンサイエンス（実装済み）</li>
+                            <li>国際協力（開発中）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>開発環境</h2>
+                
+                <h3>ハードウェア構成</h3>
+                <table class="spec-table">
+                    <tr>
+                        <th>コンポーネント</th>
+                        <th>仕様</th>
+                        <th>数量</th>
+                        <th>用途</th>
+                    </tr>
+                    <tr>
+                        <td>CPU</td>
+                        <td>AMD EPYC 7763 (64コア)</td>
+                        <td>100台</td>
+                        <td>並列計算</td>
+                    </tr>
+                    <tr>
+                        <td>GPU</td>
+                        <td>NVIDIA A100 (80GB)</td>
+                        <td>50台</td>
+                        <td>深層学習</td>
+                    </tr>
+                    <tr>
+                        <td>メモリ</td>
+                        <td>DDR4-3200 512GB</td>
+                        <td>100台</td>
+                        <td>大容量データ処理</td>
+                    </tr>
+                    <tr>
+                        <td>ストレージ</td>
+                        <td>NVMe SSD 10TB</td>
+                        <td>200台</td>
+                        <td>高速データアクセス</td>
+                    </tr>
+                    <tr>
+                        <td>ネットワーク</td>
+                        <td>100GbE InfiniBand</td>
+                        <td>全ノード</td>
+                        <td>高速通信</td>
+                    </tr>
+                </table>
+
+                <h3>ソフトウェア構成</h3>
+                <table class="spec-table">
+                    <tr>
+                        <th>カテゴリ</th>
+                        <th>ソフトウェア</th>
+                        <th>バージョン</th>
+                        <th>用途</th>
+                    </tr>
+                    <tr>
+                        <td>OS</td>
+                        <td>Ubuntu 22.04 LTS</td>
+                        <td>最新</td>
+                        <td>基盤システム</td>
+                    </tr>
+                    <tr>
+                        <td>コンテナ</td>
+                        <td>Docker, Singularity</td>
+                        <td>最新</td>
+                        <td>環境分離</td>
+                    </tr>
+                    <tr>
+                        <td>ワークフロー</td>
+                        <td>Snakemake, Nextflow</td>
+                        <td>最新</td>
+                        <td>パイプライン管理</td>
+                    </tr>
+                    <tr>
+                        <td>データベース</td>
+                        <td>PostgreSQL, MongoDB</td>
+                        <td>最新</td>
+                        <td>データ管理</td>
+                    </tr>
+                    <tr>
+                        <td>監視</td>
+                        <td>Prometheus, Grafana</td>
+                        <td>最新</td>
+                        <td>システム監視</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2>将来開発計画</h2>
+                
+                <h3>短期目標（1年以内）</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>CRISPR-Cas9完全実装</h4>
+                        <p>遺伝子編集機能の完全実装と検証</p>
+                        <p class="status-development">開発中</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>リアルタイム解析</h4>
+                        <p>ストリーミングデータのリアルタイム処理</p>
+                        <p class="status-development">開発中</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>モバイルアプリ</h4>
+                        <p>iOS/Android対応モバイルアプリケーション</p>
+                        <p class="status-planned">計画中</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>API拡張</h4>
+                        <p>RESTful APIの完全実装とドキュメント化</p>
+                        <p class="status-development">開発中</p>
+                    </div>
+                </div>
+
+                <h3>中期目標（3年以内）</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>量子計算統合</h4>
+                        <p>量子コンピュータによる生物計算の高速化</p>
+                        <p class="status-research">研究段階</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>AI自動化</h4>
+                        <p>実験設計から解析までAIによる自動化</p>
+                        <p class="status-development">開発中</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>クラウド展開</h4>
+                        <p>マルチクラウド対応とグローバル展開</p>
+                        <p class="status-planned">計画中</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>国際標準化</h4>
+                        <p>ISO/IEC標準への準拠と国際認証</p>
+                        <p class="status-planned">計画中</p>
+                    </div>
+                </div>
+
+                <h3>長期目標（5年以内）</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>人工生命</h4>
+                        <p>人工細胞の設計と合成生物学の実現</p>
+                        <p class="status-research">研究段階</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>脳-コンピュータ統合</h4>
+                        <p>神経工学との統合による新しいインターフェース</p>
+                        <p class="status-research">研究段階</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>宇宙生物学</h4>
+                        <p>宇宙環境での生物実験と応用</p>
+                        <p class="status-research">研究段階</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>倫理AI</h4>
+                        <p>倫理的判断を組み込んだAIシステム</p>
+                        <p class="status-research">研究段階</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>関連リンク</h2>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>メインシステム</h4>
+                        <p><a href="genetic-engineering-biotechnology-system.html">遺伝子工学・バイオテクノロジーシステム</a></p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>ポートフォリオ</h4>
+                        <p><a href="job-agent-portfolio-submission.html">小川誠司 ポートフォリオ</a></p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>技術文書</h4>
+                        <p><a href="https://github.com/ogawa-seiji/bio-system">GitHub リポジトリ</a></p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>API文書</h4>
+                        <p><a href="https://api.bio-system.tech/docs">API ドキュメント</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 
+

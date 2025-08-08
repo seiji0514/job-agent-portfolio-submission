@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>緊急避難システム</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f8f9fa;
+            color: #333333;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        .header {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            padding: 60px 0 40px 0;
+            text-align: center;
+        }
+        .header h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+        .header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: #ecf0f1;
+            font-weight: 400;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .section {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid #e1e8ed;
+        }
+        .section h2 {
+            font-family: 'Inter', sans-serif;
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        .section h3 {
+            font-family: 'Inter', sans-serif;
+            color: #34495e;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .section p {
+            margin-bottom: 15px;
+            font-size: 1rem;
+            color: #555555;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #ecf0f1;
+            color: #555555;
+        }
+        .feature-list li:before {
+            content: " ";
+            margin-right: 10px;
+        }
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .tech-card {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 20px;
+            border: 1px solid #e1e8ed;
+        }
+        .tech-card h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        .dashboard-preview {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #e74c3c;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .back-button:hover {
+            background: #c0392b;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .back-link {
+            display: inline-block;
+            background: #f39c12;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        .back-link:hover {
+            background: #e67e22;
+            transform: translateY(-1px);
+        }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.2rem; }
+            .section { padding: 25px 20px; }
+            .tech-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <a href="job-agent-portfolio-submission.html" class="back-button">← に戻る</a>
+    <div class="header">
+        <h1> 緊急避難システム</h1>
+        <p>避難誘導・安全確保・統合制御を統合した緊急避難システム。自動誘導・安全監視・統合制御機能を実装</p>
+    </div>
+    
+    <div class="container">
+        <!-- システム概要 -->
+        <div class="section">
+            <h2>システム概要</h2>
+            <p>緊急避難システムは、緊急事態発生時の安全な避難を支援する包括的な避難誘導システムです。自動誘導・安全監視・統合制御機能を備え、効率的で安全な避難を実現します。</p>
+            
+            <h3> 主要機能</h3>
+            <ul class="feature-list">
+                <li>リアルタイム避難経路計算・最適化</li>
+                <li>自動避難誘導・音声案内システム</li>
+                <li>避難者位置追跡・管理システム</li>
+                <li>安全監視・危険箇所検知</li>
+                <li>避難所管理・収容能力監視</li>
+                <li>緊急通信・連絡システム</li>
+                <li>避難完了確認・事後分析</li>
+            </ul>
+        </div>
+
+        <!-- 技術仕様 -->
+        <div class="section">
+            <h2> 技術仕様</h2>
+            
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h4> フロントエンド技術</h4>
+                    <ul>
+                        <li>React.js + TypeScript</li>
+                        <li>Material-UI + Redux</li>
+                        <li>WebSocket (リアルタイム通信)</li>
+                        <li>D3.js (避難経路可視化)</li>
+                        <li>Three.js (3D避難状況表示)</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-card">
+                    <h4>バックエンド技術</h4>
+                    <ul>
+                        <li>Node.js + Express.js</li>
+                        <li>Python + FastAPI</li>
+                        <li>PostgreSQL + Redis</li>
+                        <li>Apache Kafka (メッセージング)</li>
+                        <li>GraphQL + Elasticsearch</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-card">
+                    <h4> AI・機械学習</h4>
+                    <ul>
+                        <li>TensorFlow + PyTorch</li>
+                        <li>経路最適化アルゴリズム</li>
+                        <li>群衆シミュレーション</li>
+                        <li>コンピュータビジョン</li>
+                        <li>強化学習 (避難最適化)</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-card">
+                    <h4> 避難誘導技術</h4>
+                    <ul>
+                        <li>リアルタイム経路計算</li>
+                        <li>自動避難誘導システム</li>
+                        <li>避難者追跡技術</li>
+                        <li>安全監視アルゴリズム</li>
+                        <li>避難所管理システム</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 実装例 -->
+        <div class="section">
+            <h2>実装例</h2>
+            
+            <h3>避難経路最適化システム</h3>
+            <div class="code-block">
+// 避難経路最適化システム
+class EvacuationRouteOptimizer {
+    constructor() {
+        this.graph = new EvacuationGraph();
+        this.aiModel = new RouteOptimizationAI();
+        this.safetyAnalyzer = new SafetyAnalyzer();
+    }
+    
+    async calculateOptimalRoute(evacueeLocation, emergencyData) {
+        // リアルタイム経路最適化
+        const safetyMap = await this.safetyAnalyzer.analyzeSafety(emergencyData);
+        const optimalRoute = await this.aiModel.findOptimalRoute(
+            evacueeLocation,
+            safetyMap,
+            emergencyData.type
+        );
+        
+        return {
+            route: optimalRoute.path,
+            estimatedTime: optimalRoute.estimatedTime,
+            safetyLevel: optimalRoute.safetyLevel,
+            instructions: optimalRoute.instructions
+        };
+    }
+    
+    async updateRouteInRealTime(evacueeId, currentLocation, emergencyUpdates) {
+        // リアルタイム経路更新
+        const updatedRoute = await this.calculateOptimalRoute(currentLocation, emergencyUpdates);
+        await this.notifyEvacuee(evacueeId, updatedRoute);
+    }
+}
+            </div>
+            
+            <h3>避難者追跡・管理システム</h3>
+            <div class="code-block">
+// 避難者追跡・管理システム
+class EvacueeTrackingSystem {
+    constructor() {
+        this.evacuees = new Map();
+        this.shelters = new ShelterManager();
+        this.communicationSystem = new EmergencyCommunication();
+    }
+    
+    async trackEvacuee(evacueeId, location) {
+        // 避難者位置追跡
+        const evacuee = this.evacuees.get(evacueeId);
+        evacuee.currentLocation = location;
+        evacuee.lastUpdate = new Date();
+        
+        // 安全確認
+        const safetyStatus = await this.checkEvacueeSafety(evacuee);
+        if (!safetyStatus.isSafe) {
+            await this.triggerEmergencyAssistance(evacuee);
+        }
+        
+        // 避難所への到着確認
+        if (this.isNearShelter(location)) {
+            await this.registerAtShelter(evacuee);
+        }
+    }
+    
+    async checkEvacueeSafety(evacuee) {
+        return {
+            isSafe: true,
+            riskLevel: 'LOW',
+            recommendations: ['Continue following evacuation route']
+        };
+    }
+}
+            </div>
+        </div>
+
+        <!-- 管理ダッシュボード -->
+        <div class="section">
+            <h2> 管理ダッシュボード</h2>
+            <div class="dashboard-preview">
+                <h3> 緊急避難システム ダッシュボード</h3>
+                <p>リアルタイム避難誘導・安全監視・統合制御の統合管理画面</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px;">
+                        <h4>避難中</h4>
+                        <p>1,247人 避難進行中</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px;">
+                        <h4>避難所</h4>
+                        <p>5箇所 収容可能</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px;">
+                        <h4>危険箇所</h4>
+                        <p>3箇所 監視中</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 今後の展開 -->
+        <div class="section">
+            <h2> 今後の展開</h2>
+            <ul class="feature-list">
+                <li>AI予測による事前避難計画システムの実装</li>
+                <li>完全自動化・自律型避難誘導システムの開発</li>
+                <li>国際避難システムとの連携</li>
+                <li>量子コンピューティングによる高速経路計算</li>
+                <li>拡張現実（AR）による避難誘導表示</li>
+                <li>ブロックチェーンによる避難記録管理</li>
+            </ul>
+        </div>
+        
+       
+    </div>
+</body>
+</html> 
+

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>介護システム - 技術仕様書</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f8f9fa;
+            color: #333333;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        .header {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 60px 0 40px 0;
+            text-align: center;
+        }
+        .header h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+        .header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: #ecf0f1;
+            font-weight: 400;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .section {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid #e1e8ed;
+        }
+        .section h2 {
+            font-family: 'Inter', sans-serif;
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        .section h3 {
+            font-family: 'Inter', sans-serif;
+            color: #34495e;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .section p {
+            margin-bottom: 15px;
+            font-size: 1rem;
+            color: #555555;
+        }
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .spec-table th, .spec-table td {
+            border: 1px solid #e1e8ed;
+            padding: 12px;
+            text-align: left;
+        }
+        .spec-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #e74c3c;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .back-button:hover {
+            background: #c0392b;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.2rem; }
+            .section { padding: 25px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <a href="job-agent-portfolio-submission.html" class="back-button">← に戻る</a>
+    <div class="header">
+        <h1>介護システム - 技術仕様書</h1>
+        <p>AI駆動型介護支援・健康監視・生活支援統合システムの詳細技術仕様</p>
+    </div>
+    
+    <div class="container">
+        <!-- システム概要 -->
+        <div class="section">
+            <h2>1. システム概要</h2>
+            
+            <h3>1.1 システム目的</h3>
+            <p>介護システムは、AI技術を活用した包括的な介護支援プラットフォームです。高齢者の健康監視・生活支援・介護スタッフ支援機能を備え、質の高い介護サービスの提供を実現します。</p>
+            
+            <h3>1.2 主要機能</h3>
+            <ul>
+                <li>高齢者健康監視・バイタル管理</li>
+                <li>AI駆動異常検知・アラート</li>
+                <li>介護計画・スケジュール管理</li>
+                <li>介護スタッフ連携・情報共有</li>
+                <li>生活支援・見守りシステム</li>
+                <li>家族向け通知・報告</li>
+                <li>介護記録・データ分析</li>
+                <li>コンプライアンス対応</li>
+            </ul>
+            
+            <h3>1.3 設計思想</h3>
+            <h4>1.3.1 介護設計思想</h4>
+            <ul>
+                <li><strong>高齢者中心設計:</strong> 高齢者の生活習慣・身体機能を考慮した使いやすいインターフェース</li>
+                <li><strong>介護スタッフ支援:</strong> 介護スタッフの作業効率向上と負担軽減を最優先に考慮</li>
+                <li><strong>家族安心設計:</strong> 家族の不安を軽減し、安心できる見守りシステムの提供</li>
+                <li><strong>継続的介護品質向上:</strong> 介護サービスの品質を継続的に監視・改善</li>
+            </ul>
+            
+            <h4>1.3.2 AI・機械学習設計思想</h4>
+            <ul>
+                <li><strong>高齢者行動理解:</strong> 高齢者の日常生活パターンを学習し、異常を早期発見</li>
+                <li><strong>個別化介護支援:</strong> 個人の特性に応じた介護計画の自動生成</li>
+                <li><strong>予測的介護:</strong> 健康状態の変化を予測し、予防的介護を実現</li>
+                <li><strong>介護スタッフ協働:</strong> AIは介護スタッフの判断を支援し、代替ではない</li>
+            </ul>
+            
+            <h4>1.3.3 システム設計思想</h4>
+            <ul>
+                <li><strong>24時間監視:</strong> 高齢者の安全を24時間365日継続的に監視</li>
+                <li><strong>非侵襲性:</strong> 高齢者の生活を妨げない非侵襲的な監視技術</li>
+                <li><strong>プライバシー保護:</strong> 高齢者のプライバシーを最大限に保護</li>
+                <li><strong>スケーラビリティ:</strong> 介護施設の規模に応じた柔軟な拡張性</li>
+            </ul>
+            
+            <h4>1.3.4 運用設計思想</h4>
+            <ul>
+                <li><strong>介護スタッフ支援:</strong> 人的作業の自動化により、介護スタッフが高齢者ケアに集中</li>
+                <li><strong>家族安心システム:</strong> リアルタイム通知により家族の不安を軽減</li>
+                <li><strong>介護品質監視:</strong> 介護プロセスの継続的監視と改善</li>
+                <li><strong>コンプライアンス対応:</strong> 介護関連法規制への完全対応</li>
+            </ul>
+            
+            <h3>1.4 性能要件</h3>
+            <table class="spec-table">
+                <tr>
+                    <th>項目</th>
+                    <th>要件</th>
+                    <th>目標値</th>
+                </tr>
+                <tr>
+                    <td>異常検知精度</td>
+                    <td>90%以上</td>
+                    <td>95%</td>
+                </tr>
+                <tr>
+                    <td>応答時間</td>
+                    <td>5秒以内</td>
+                    <td>2秒</td>
+                </tr>
+                <tr>
+                    <td>システム可用性</td>
+                    <td>99.9%以上</td>
+                    <td>99.99%</td>
+                </tr>
+                <tr>
+                    <td>同時利用者数</td>
+                    <td>1000人</td>
+                    <td>5000人</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 技術要件 -->
+        <div class="section">
+            <h2>2. 技術要件</h2>
+            
+            <h3>2.1 システム要件</h3>
+            <table class="spec-table">
+                <tr>
+                    <th>項目</th>
+                    <th>最小要件</th>
+                    <th>推奨要件</th>
+                </tr>
+                <tr>
+                    <td>CPU</td>
+                    <td>8コア以上</td>
+                    <td>16コア以上</td>
+                </tr>
+                <tr>
+                    <td>メモリ</td>
+                    <td>32GB以上</td>
+                    <td>64GB以上</td>
+                </tr>
+                <tr>
+                    <td>ストレージ</td>
+                    <td>2TB SSD</td>
+                    <td>10TB NVMe SSD</td>
+                </tr>
+                <tr>
+                    <td>ネットワーク</td>
+                    <td>1Gbps</td>
+                    <td>10Gbps</td>
+                </tr>
+                <tr>
+                    <td>GPU</td>
+                    <td>NVIDIA RTX 3060</td>
+                    <td>NVIDIA RTX 4090</td>
+                </tr>
+            </table>
+            
+            <h3>2.2 ソフトウェア要件</h3>
+            <h4>フロントエンド技術</h4>
+            <ul>
+                <li>React.js 18.x + TypeScript 5.x</li>
+                <li>Material-UI 5.x + Redux Toolkit</li>
+                <li>WebSocket (リアルタイム通信)</li>
+                <li>Chart.js (健康データ可視化)</li>
+                <li>PWA (プログレッシブWebアプリ)</li>
+            </ul>
+            
+            <h4>バックエンド技術</h4>
+            <ul>
+                <li>Python 3.11+ + FastAPI</li>
+                <li>Node.js 18.x + Express.js</li>
+                <li>PostgreSQL 15.x + Redis 7.x</li>
+                <li>Elasticsearch 8.x (介護データ検索)</li>
+                <li>Apache Kafka 3.x (イベント処理)</li>
+            </ul>
+            
+            <h4>AI・機械学習</h4>
+            <ul>
+                <li>TensorFlow 2.13+ + PyTorch 2.0+</li>
+                <li>Scikit-learn 1.3+ (異常検知)</li>
+                <li>XGBoost 2.0+ (健康予測)</li>
+                <li>LSTM (時系列予測)</li>
+                <li>Computer Vision (行動分析)</li>
+            </ul>
+            
+            <h4>介護技術</h4>
+            <ul>
+                <li>IoT介護デバイス連携</li>
+                <li>遠隔見守りシステム</li>
+                <li>介護ロボット制御</li>
+                <li>音声認識・合成</li>
+                <li>画像認識・分析</li>
+            </ul>
+        </div>
+
+        <!-- システムアーキテクチャ -->
+        <div class="section">
+            <h2>3. システムアーキテクチャ</h2>
+            
+            <h3>3.1 全体アーキテクチャ</h3>
+            <div class="code-block">
+                高齢者データ収集層 → AI分析層 → 介護支援層 → 見守り層 → 介護管理層
+            </div>
+            
+            <h3>3.2 コンポーネント構成</h3>
+            <table class="spec-table">
+                <tr>
+                    <th>コンポーネント</th>
+                    <th>役割</th>
+                    <th>技術スタック</th>
+                </tr>
+                <tr>
+                    <td>高齢者データ収集エージェント</td>
+                    <td>バイタル・行動・生活データ収集</td>
+                    <td>Python, IoT, センサー技術</td>
+                </tr>
+                <tr>
+                    <td>AI分析エンジン</td>
+                    <td>リアルタイム異常検知・予測分析</td>
+                    <td>TensorFlow, PyTorch, Scikit-learn</td>
+                </tr>
+                <tr>
+                    <td>介護支援エンジン</td>
+                    <td>介護計画生成・最適化</td>
+                    <td>Python, 機械学習, 最適化アルゴリズム</td>
+                </tr>
+                <tr>
+                    <td>見守りダッシュボード</td>
+                    <td>介護状況可視化・統合管理</td>
+                    <td>React, Chart.js, WebSocket</td>
+                </tr>
+                <tr>
+                    <td>介護データ統合</td>
+                    <td>介護記録・健康データ連携</td>
+                    <td>HL7 FHIR, REST API, GraphQL</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 実装詳細 -->
+        <div class="section">
+            <h2>4. 実装詳細</h2>
+            
+            <h3>4.1 AI介護支援モジュール</h3>
+            <h4>異常検知アルゴリズム</h4>
+            <ul>
+                <li><strong>行動異常検知:</strong> 高齢者の日常生活パターンから異常を検知</li>
+                <li><strong>健康異常検知:</strong> バイタルサインから健康状態の変化を検知</li>
+                <li><strong>転倒検知:</strong> センサー・カメラから転倒を自動検知</li>
+                <li><strong>徘徊検知:</strong> 高齢者の徘徊行動を早期発見</li>
+            </ul>
+            
+            <h4>介護計画生成</h4>
+            <ul>
+                <li><strong>個別化介護計画:</strong> 個人の特性に応じた介護計画の自動生成</li>
+                <li><strong>介護スケジュール最適化:</strong> 介護スタッフの効率的なスケジュール管理</li>
+                <li><strong>介護記録自動化:</strong> 介護作業の自動記録・分析</li>
+                <li><strong>介護品質評価:</strong> 介護サービスの品質を自動評価</li>
+            </ul>
+            
+            <h3>4.2 見守りモジュール</h3>
+            <h4>見守り機能</h4>
+            <ul>
+                <li><strong>24時間監視:</strong> 高齢者の安全を24時間継続的に監視</li>
+                <li><strong>家族通知:</strong> 異常時に家族に自動通知</li>
+                <li><strong>介護スタッフ連携:</strong> 緊急時に介護スタッフに即座に通知</li>
+                <li><strong>遠隔見守り:</strong> 遠隔地からの見守り機能</li>
+            </ul>
+            
+            <h4>生活支援機能</h4>
+            <ul>
+                <li><strong>音声支援:</strong> 音声認識・合成による生活支援</li>
+                <li><strong>画像認識:</strong> 画像認識による行動分析</li>
+                <li><strong>IoT連携:</strong> スマートホーム機器との連携</li>
+                <li><strong>介護ロボット制御:</strong> 介護ロボットの自動制御</li>
+            </ul>
+        </div>
+
+        <!-- セキュリティ要件 -->
+        <div class="section">
+            <h2>5. セキュリティ要件</h2>
+            
+            <h3>5.1 高齢者データ保護</h3>
+            <ul>
+                <li><strong>暗号化:</strong> AES-256暗号化（転送時・保存時）</li>
+                <li><strong>匿名化:</strong> 高齢者個人情報の自動匿名化</li>
+                <li><strong>アクセス制御:</strong> ロールベースアクセス制御（RBAC）</li>
+                <li><strong>監査ログ:</strong> 全介護操作の詳細記録</li>
+            </ul>
+            
+            <h3>5.2 プライバシー保護</h3>
+            <ul>
+                <li><strong>GDPR準拠:</strong> 欧州一般データ保護規則</li>
+                <li><strong>個人情報保護法準拠:</strong> 日本の個人情報保護法</li>
+                <li><strong>介護関連法規制:</strong> 介護保険法・介護関連法規制</li>
+                <li><strong>ISO 27001:</strong> 情報セキュリティマネジメント</li>
+            </ul>
+        </div>
+
+        <!-- 運用要件 -->
+        <div class="section">
+            <h2>6. 運用要件</h2>
+            
+            <h3>6.1 監視・アラート</h3>
+            <table class="spec-table">
+                <tr>
+                    <th>監視項目</th>
+                    <th>閾値</th>
+                    <th>対応</th>
+                </tr>
+                <tr>
+                    <td>システム応答時間</td>
+                    <td>5秒以上</td>
+                    <td>スケールアウト</td>
+                </tr>
+                <tr>
+                    <td>異常検知精度</td>
+                    <td>90%以下</td>
+                    <td>モデル再学習</td>
+                </tr>
+                <tr>
+                    <td>高齢者データ処理数</td>
+                    <td>1000人/分以上</td>
+                    <td>容量拡張</td>
+                </tr>
+                <tr>
+                    <td>システム可用性</td>
+                    <td>99.9%以下</td>
+                    <td>冗長化対応</td>
+                </tr>
+            </table>
+            
+            <h3>6.2 バックアップ・復旧</h3>
+            <ul>
+                <li><strong>バックアップ頻度:</strong> リアルタイム（継続的）</li>
+                <li><strong>保持期間:</strong> 7年間（介護記録保持義務）</li>
+                <li><strong>復旧時間目標（RTO）:</strong> 30分以内</li>
+                <li><strong>復旧ポイント目標（RPO）:</strong> 1分以内</li>
+            </ul>
+            
+            <h3>6.3 パフォーマンス要件</h3>
+            <ul>
+                <li><strong>レスポンス時間:</strong> 緊急時2秒以内、通常時5秒以内</li>
+                <li><strong>スループット:</strong> 同時1000高齢者処理</li>
+                <li><strong>可用性:</strong> 99.99%以上</li>
+                <li><strong>スケーラビリティ:</strong> 水平スケーリング対応</li>
+            </ul>
+        </div>
+
+        <!-- 開発・テスト -->
+        <div class="section">
+            <h2>7. 開発・テスト</h2>
+            
+            <h3>7.1 開発環境</h3>
+            <ul>
+                <li><strong>IDE:</strong> PyCharm, VS Code</li>
+                <li><strong>バージョン管理:</strong> Git, GitHub</li>
+                <li><strong>CI/CD:</strong> Jenkins, GitHub Actions</li>
+                <li><strong>コンテナ:</strong> Docker, Docker Compose</li>
+            </ul>
+            
+            <h3>7.2 テスト戦略</h3>
+            <ul>
+                <li><strong>単体テスト:</strong> pytest, coverage 95%以上</li>
+                <li><strong>統合テスト:</strong> APIテスト, データベーステスト</li>
+                <li><strong>性能テスト:</strong> JMeter, Locust</li>
+                <li><strong>セキュリティテスト:</strong> ペネトレーションテスト</li>
+                <li><strong>介護AIテスト:</strong> 異常検知精度検証, バイアステスト</li>
+                <li><strong>介護専門家レビュー:</strong> 介護専門家によるシステム評価</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html> 
+

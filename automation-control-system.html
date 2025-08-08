@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自動制御システム</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        .section h2 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 1.8em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .section h3 {
+            color: #764ba2;
+            margin-top: 25px;
+            font-size: 1.4em;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        .feature-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .feature-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .feature-description {
+            color: #666;
+            line-height: 1.6;
+        }
+        .tech-specs {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+        }
+        .dashboard-preview {
+            background: #f8f9fa;
+            border: 2px dashed #667eea;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .dashboard-preview h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .dashboard-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        .dashboard-item h4 {
+            color: #667eea;
+            margin: 0 0 10px 0;
+            font-size: 1.1em;
+        }
+        .dashboard-item p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #e74c3c;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .back-button:hover {
+            background: #c0392b;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+        .back-link:hover {
+            background: #5a67d8;
+        }
+        .implementation-example {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #28a745;
+        }
+        .implementation-example h4 {
+            color: #28a745;
+            margin-top: 0;
+        }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2em; }
+            .content { padding: 20px; }
+            .section { padding: 20px; }
+            .feature-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <a href="job-agent-portfolio-submission.html" class="back-button">← に戻る</a>
+    <div class="container">
+        <div class="header">
+            <h1> 自動制御システム</h1>
+            <p>Intelligent Automation & Control Platform</p>
+            <p>AI駆動自動制御・最適化システム</p>
+        </div>
+        
+        <div class="content">
+            <!-- システム概要 -->
+            <div class="section">
+                <h2>システム概要</h2>
+                <p>自動制御システムは、産業プロセスから日常生活まで、あらゆる領域での自動化と最適化を実現する包括的なプラットフォームです。AI技術とIoTセンサーを活用し、リアルタイムでの状況分析、予測制御、自律的な意思決定を実現します。</p>
+                
+                <div class="highlight">
+                    <strong>システムの特徴：</strong>
+                    <ul>
+                        <li>リアルタイム状況監視・分析</li>
+                        <li>AI駆動予測制御</li>
+                        <li>自律的決定システム</li>
+                        <li>異常検知・自動対応</li>
+                        <li>エネルギー最適化</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 主要機能 -->
+            <div class="section">
+                <h2>主要機能</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        
+                        <div class="feature-title">リアルタイム監視</div>
+                        <div class="feature-description">
+                            IoTセンサーによる24時間365日の継続監視。温度、圧力、流量、品質などの多様なパラメータをリアルタイムで分析
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        
+                        <div class="feature-title">AI予測制御</div>
+                        <div class="feature-description">
+                            機械学習による予測制御システム。過去データと現在状況を基に、最適な制御パラメータを自動算出
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        
+                        <div class="feature-title">自律決定</div>
+                        <div class="feature-description">
+                            複雑な状況下での自律的な意思決定。複数の目標を同時に最適化する高度な制御アルゴリズム
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        
+                        <div class="feature-title">異常検知</div>
+                        <div class="feature-description">
+                            異常パターンの早期検出と自動対応。設備故障の予測と予防保全の実現
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        
+                        <div class="feature-title">エネルギー最適化</div>
+                        <div class="feature-description">
+                            エネルギー消費の最適化制御。コスト削減と環境負荷軽減を同時実現
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon"></span>
+                        <div class="feature-title">リモート制御</div>
+                        <div class="feature-description">
+                            遠隔地からの安全な制御操作。モバイルデバイスによるリアルタイム監視と制御
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 技術仕様 -->
+            <div class="section">
+                <h2>技術仕様</h2>
+                
+                <h3>フロントエンド</h3>
+                <div class="tech-specs">
+                    <strong>React.js + TypeScript</strong><br>
+                    - Material-UI コンポーネント<br>
+                    - Redux 状態管理<br>
+                    - Real-time WebSocket 通信<br>
+                    - レスポンシブデザイン対応
+                </div>
+                
+                <h3>バックエンド</h3>
+                <div class="tech-specs">
+                    <strong>Node.js + Express.js</strong><br>
+                    - Python AI/ML エンジン<br>
+                    - PostgreSQL データベース<br>
+                    - Redis キャッシュ<br>
+                    - Apache Kafka メッセージング
+                </div>
+                
+                <h3>AI/ML技術</h3>
+                <div class="tech-specs">
+                    <strong>TensorFlow + PyTorch</strong><br>
+                    - 強化学習 (Deep Q-Network)<br>
+                    - 時系列予測モデル (LSTM)<br>
+                    - 異常検知アルゴリズム<br>
+                    - 最適化アルゴリズム
+                </div>
+                
+                <h3>制御技術</h3>
+                <div class="tech-specs">
+                    <strong>高度制御システム</strong><br>
+                    - PID制御器<br>
+                    - モデル予測制御 (MPC)<br>
+                    - 適応制御<br>
+                    - ファジー制御
+                </div>
+            </div>
+
+            <!-- 実装例 -->
+            <div class="section">
+                <h2>実装例</h2>
+                
+                <div class="implementation-example">
+                    <h4>産業プロセス制御システム</h4>
+                    <div class="tech-specs">
+class IndustrialProcessController {
+    constructor() {
+        this.aiModel = new ProcessAIModel();
+        this.sensorManager = new SensorManager();
+        this.optimizer = new ProcessOptimizer();
+        this.safetyMonitor = new SafetyMonitor();
+    }
+
+    async controlProcess(processData) {
+        // リアルタイムデータ収集
+        const sensorData = await this.sensorManager.getSensorData();
+        
+        // 安全性チェック
+        if (!this.safetyMonitor.checkSafety(sensorData)) {
+            return await this.emergencyShutdown();
+        }
+        
+        // AI予測
+        const prediction = await this.aiModel.predictProcess(sensorData);
+        
+        // 最適化計算
+        const optimalParameters = this.optimizer.calculateOptimalParameters(prediction);
+        
+        // 制御実行
+        return await this.executeControl(optimalParameters);
+    }
+
+    async handleAnomaly(anomalyData) {
+        const anomalyType = anomalyData.type;
+        const severity = anomalyData.severity;
+        
+        switch (anomalyType) {
+            case 'temperature_high':
+                return await this.handleTemperatureAnomaly(severity);
+            case 'pressure_low':
+                return await this.handlePressureAnomaly(severity);
+            case 'flow_rate_abnormal':
+                return await this.handleFlowRateAnomaly(severity);
+            default:
+                return await this.handleGenericAnomaly(anomalyData);
+        }
+    }
+}
+                    </div>
+                </div>
+
+                <div class="implementation-example">
+                    <h4>スマートホーム制御システム</h4>
+                    <div class="tech-specs">
+class SmartHomeController {
+    constructor() {
+        this.deviceManager = new DeviceManager();
+        this.energyOptimizer = new EnergyOptimizer();
+        this.userPreferenceManager = new UserPreferenceManager();
+        this.securityMonitor = new SecurityMonitor();
+    }
+
+    async optimizeHomeEnvironment() {
+        // ユーザー行動分析
+        const userPatterns = await this.analyzeUserPatterns();
+        
+        // エネルギー最適化
+        const energyPlan = await this.energyOptimizer.createOptimalPlan(userPatterns);
+        
+        // デバイス制御
+        const deviceControls = await this.deviceManager.executeControls(energyPlan);
+        
+        return {
+            energySavings: energyPlan.savings,
+            comfortLevel: deviceControls.comfort,
+            securityStatus: await this.securityMonitor.getStatus()
+        };
+    }
+
+    async handleSecurityAlert(alertData) {
+        const alertType = alertData.type;
+        
+        switch (alertType) {
+            case 'intrusion_detected':
+                return await this.handleIntrusion(alertData);
+            case 'fire_detected':
+                return await this.handleFire(alertData);
+            case 'gas_leak_detected':
+                return await this.handleGasLeak(alertData);
+            default:
+                return await this.handleGenericSecurityAlert(alertData);
+        }
+    }
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- ダッシュボード -->
+            <div class="section">
+                <h2>管理ダッシュボード</h2>
+                <div class="dashboard-preview">
+                    <h3> 自動制御ダッシュボード</h3>
+                    <p>リアルタイム制御状況とシステム状態の統合管理画面</p>
+                    
+                    <div class="dashboard-grid">
+                        <div class="dashboard-item">
+                            <h4> システム状態</h4>
+                            <p>正常動作中</p>
+                        </div>
+                        <div class="dashboard-item">
+                            <h4> 制御精度</h4>
+                            <p>98.5%</p>
+                        </div>
+                        <div class="dashboard-item">
+                            <h4> エネルギー効率</h4>
+                            <p>92%</p>
+                        </div>
+                        <div class="dashboard-item">
+                            <h4> 異常検知</h4>
+                            <p>0件</p>
+                        </div>
+                        <div class="dashboard-item">
+                            <h4> AI決定数</h4>
+                            <p>1,247回/日</p>
+                        </div>
+                        <div class="dashboard-item">
+                            <h4> コスト削減</h4>
+                            <p>15%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 将来計画 -->
+            <div class="section">
+                <h2>将来拡張計画</h2>
+                
+                <h3>次世代AI統合</h3>
+                <p>大規模言語モデルとコンピュータビジョンの統合による、より賢い自動制御システム。</p>
+                
+                <h3> エッジコンピューティング</h3>
+                <p>ローカルでの高速処理による、より迅速な制御応答の実現。</p>
+                
+                <h3>ブロックチェーン統合</h3>
+                <p>分散型制御システムによる、より安全で透明性の高い自動制御。</p>
+                
+                <h3>IoT拡張</h3>
+                <p>より多くのデバイスとの連携による、包括的な自動化システムの構築。</p>
+            </div>
+
+            
+        </div>
+    </div>
+</body>
+</html> 
+

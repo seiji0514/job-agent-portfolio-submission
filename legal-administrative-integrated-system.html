@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>法務・行政統合システム</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333333;
+            line-height: 1.6;
+            font-size: 16px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            color: #555555;
+            margin-bottom: 10px;
+        }
+        
+        .content {
+            display: grid;
+            gap: 30px;
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .section h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #34495e;
+            margin: 25px 0 15px 0;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .feature-card p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        
+        .dashboard-preview {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        
+        .dashboard-preview h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        .implementation-example {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .implementation-example h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #e74c3c;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .back-button:hover {
+            background: #c0392b;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .back-link {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2rem; }
+            .section h2 { font-size: 1.5rem; }
+            .tech-grid { grid-template-columns: 1fr; }
+            .container { padding: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+    <a href="job-agent-portfolio-submission.html" class="back-button">← に戻る</a>
+    <div class="container">
+        <div class="header">
+            <h1> 法務・行政統合システム</h1>
+            <p>Legal Administrative Integrated System</p>
+            <p>法務管理・行政手続き・コンプライアンス統合システム</p>
+        </div>
+        
+        <div class="content">
+            <!-- システム概要 -->
+            <div class="section">
+                <h2>システム概要</h2>
+                <p>法務・行政統合システムは、法務管理・行政手続き・コンプライアンスを統合した包括的な法務行政システムです。自動化処理、文書管理、監査機能を備え、複雑な法務・行政業務を効率的に管理します。</p>
+                
+                <h3>主要特徴</h3>
+                <ul>
+                    <li><strong>法務管理:</strong> 契約管理・訴訟管理・知的財産管理</li>
+                    <li><strong>行政手続き:</strong> 申請処理・承認フロー・文書管理</li>
+                    <li><strong>コンプライアンス:</strong> 規制準拠・監査・リスク管理</li>
+                    <li><strong>自動化処理:</strong> ワークフロー自動化・文書生成</li>
+                    <li><strong>統合管理:</strong> 複数システムの統合・一元管理</li>
+                </ul>
+            </div>
+            
+            <!-- 主要機能 -->
+            <div class="section">
+                <h2> 主要機能</h2>
+                <div class="tech-grid">
+                    <div class="feature-card">
+                        <h4>法務管理</h4>
+                        <p>契約管理・訴訟管理・知的財産管理・法務文書管理</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4> 行政手続き</h4>
+                        <p>申請処理・承認フロー・文書管理・手続き自動化</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>コンプライアンス</h4>
+                        <p>規制準拠・監査・リスク管理・報告書生成</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4> 自動化処理</h4>
+                        <p>ワークフロー自動化・文書生成・承認プロセス</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4> 文書管理</h4>
+                        <p>電子文書管理・バージョン管理・検索・アーカイブ</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>監査・報告</h4>
+                        <p>監査ログ・報告書生成・コンプライアンス監視</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 技術仕様 -->
+            <div class="section">
+                <h2>技術仕様</h2>
+                
+                <h3>フロントエンド技術</h3>
+                <ul>
+                    <li><strong>React.js:</strong> 動的UI・コンポーネントベース開発</li>
+                    <li><strong>TypeScript:</strong> 型安全性・開発効率向上</li>
+                    <li><strong>Material-UI:</strong> モダンなUIコンポーネント</li>
+                    <li><strong>Redux:</strong> 状態管理・データフロー制御</li>
+                    <li><strong>PDF.js:</strong> PDF表示・編集・生成</li>
+                </ul>
+                
+                <h3>バックエンド技術</h3>
+                <ul>
+                    <li><strong>Node.js:</strong> 高性能サーバー・非同期処理</li>
+                    <li><strong>Express.js:</strong> RESTful API・ミドルウェア</li>
+                    <li><strong>Python:</strong> AI・機械学習処理</li>
+                    <li><strong>PostgreSQL:</strong> リレーショナルデータベース</li>
+                    <li><strong>Redis:</strong> キャッシュ・セッション管理</li>
+                    <li><strong>Elasticsearch:</strong> 全文検索・文書検索</li>
+                </ul>
+                
+                <h3>AI・機械学習</h3>
+                <ul>
+                    <li><strong>TensorFlow/PyTorch:</strong> ディープラーニング・ニューラルネットワーク</li>
+                    <li><strong>NLP:</strong> 自然言語処理・文書分析</li>
+                    <li><strong>OCR:</strong> 光学文字認識・文書デジタル化</li>
+                    <li><strong>Computer Vision:</strong> 画像認識・文書分類</li>
+                    <li><strong>Text Mining:</strong> テキストマイニング・情報抽出</li>
+                </ul>
+                
+                <h3>法務・行政技術</h3>
+                <ul>
+                    <li><strong>電子署名:</strong> デジタル署名・認証・検証</li>
+                    <li><strong>ブロックチェーン:</strong> 改ざん防止・透明性確保</li>
+                    <li><strong>暗号化:</strong> データ暗号化・セキュリティ</li>
+                    <li><strong>ワークフロー:</strong> 業務フロー・承認プロセス</li>
+                </ul>
+            </div>
+            
+            <!-- 実装例 -->
+            <div class="section">
+                <h2>実装例</h2>
+                
+                <div class="implementation-example">
+                    <h4>法務管理システム</h4>
+                    <div class="code-block">
+// 法務管理システム
+class LegalManagementSystem {
+    constructor() {
+        this.contractManager = new ContractManager();
+        this.litigationManager = new LitigationManager();
+        this.ipManager = new IntellectualPropertyManager();
+        this.documentManager = new DocumentManager();
+    }
+    
+    async manageContracts(contracts) {
+        // 契約管理
+        const contractAnalysis = await this.contractManager.analyzeContracts(contracts);
+        
+        // リスク評価
+        const riskAssessment = await this.contractManager.assessRisks(contracts);
+        
+        // 更新管理
+        const renewalManagement = await this.contractManager.manageRenewals(contracts);
+        
+        return {
+            analysis: contractAnalysis,
+            risks: riskAssessment,
+            renewals: renewalManagement
+        };
+    }
+    
+    async manageLitigation(cases) {
+        // 訴訟管理
+        const caseManagement = await this.litigationManager.manageCases(cases);
+        
+        // 期限管理
+        const deadlineManagement = await this.litigationManager.manageDeadlines(cases);
+        
+        // 文書管理
+        const documentManagement = await this.litigationManager.manageDocuments(cases);
+        
+        return {
+            cases: caseManagement,
+            deadlines: deadlineManagement,
+            documents: documentManagement
+        };
+    }
+    
+    async manageIntellectualProperty(ipAssets) {
+        // 知的財産管理
+        const ipManagement = await this.ipManager.manageIP(ipAssets);
+        
+        // 特許管理
+        const patentManagement = await this.ipManager.managePatents(ipAssets);
+        
+        // 商標管理
+        const trademarkManagement = await this.ipManager.manageTrademarks(ipAssets);
+        
+        return {
+            ip: ipManagement,
+            patents: patentManagement,
+            trademarks: trademarkManagement
+        };
+    }
+}
+                    </div>
+                </div>
+                
+                <div class="implementation-example">
+                    <h4>行政手続きシステム</h4>
+                    <div class="code-block">
+// 行政手続きシステム
+class AdministrativeProcedureSystem {
+    constructor() {
+        this.applicationProcessor = new ApplicationProcessor();
+        this.approvalWorkflow = new ApprovalWorkflow();
+        this.documentGenerator = new DocumentGenerator();
+        this.complianceChecker = new ComplianceChecker();
+    }
+    
+    async processApplications(applications) {
+        // 申請処理
+        const processedApplications = await this.applicationProcessor.process(applications);
+        
+        // 承認フロー
+        const approvalFlow = await this.approvalWorkflow.process(processedApplications);
+        
+        // 文書生成
+        const generatedDocuments = await this.documentGenerator.generate(approvalFlow);
+        
+        return {
+            applications: processedApplications,
+            approvals: approvalFlow,
+            documents: generatedDocuments
+        };
+    }
+    
+    async automateWorkflow(workflow) {
+        // ワークフロー自動化
+        const automatedWorkflow = await this.automateWorkflow(workflow);
+        
+        // 承認プロセス
+        const approvalProcess = await this.approvalWorkflow.process(automatedWorkflow);
+        
+        // 通知システム
+        const notifications = await this.sendNotifications(approvalProcess);
+        
+        return {
+            workflow: automatedWorkflow,
+            approvals: approvalProcess,
+            notifications: notifications
+        };
+    }
+    
+    async checkCompliance(procedures) {
+        // コンプライアンスチェック
+        const complianceCheck = await this.complianceChecker.check(procedures);
+        
+        // リスク評価
+        const riskAssessment = await this.complianceChecker.assessRisks(procedures);
+        
+        // 報告書生成
+        const report = await this.complianceChecker.generateReport(complianceCheck, riskAssessment);
+        
+        return {
+            compliance: complianceCheck,
+            risks: riskAssessment,
+            report: report
+        };
+    }
+}
+                    </div>
+                </div>
+                
+                <div class="implementation-example">
+                    <h4>文書管理システム</h4>
+                    <div class="code-block">
+// 文書管理システム
+class DocumentManagementSystem {
+    constructor() {
+        this.documentProcessor = new DocumentProcessor();
+        this.versionController = new VersionController();
+        this.searchEngine = new SearchEngine();
+        this.archiveManager = new ArchiveManager();
+    }
+    
+    async manageDocuments(documents) {
+        // 文書処理
+        const processedDocuments = await this.documentProcessor.process(documents);
+        
+        // バージョン管理
+        const versionedDocuments = await this.versionController.manageVersions(processedDocuments);
+        
+        // 検索インデックス
+        const searchIndex = await this.searchEngine.createIndex(versionedDocuments);
+        
+        return {
+            documents: processedDocuments,
+            versions: versionedDocuments,
+            search: searchIndex
+        };
+    }
+    
+    async searchDocuments(query) {
+        // 全文検索
+        const searchResults = await this.searchEngine.search(query);
+        
+        // フィルタリング
+        const filteredResults = await this.searchEngine.filter(searchResults);
+        
+        // ランキング
+        const rankedResults = await this.searchEngine.rank(filteredResults);
+        
+        return {
+            results: searchResults,
+            filtered: filteredResults,
+            ranked: rankedResults
+        };
+    }
+    
+    async archiveDocuments(documents) {
+        // アーカイブ処理
+        const archivedDocuments = await this.archiveManager.archive(documents);
+        
+        // 長期保存
+        const longTermStorage = await this.archiveManager.storeLongTerm(archivedDocuments);
+        
+        // 検索可能化
+        const searchableArchive = await this.archiveManager.makeSearchable(longTermStorage);
+        
+        return {
+            archived: archivedDocuments,
+            storage: longTermStorage,
+            searchable: searchableArchive
+        };
+    }
+}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 管理ダッシュボード -->
+            <div class="section">
+                <h2> 管理ダッシュボード</h2>
+                <div class="dashboard-preview">
+                    <h4>法務・行政統合ダッシュボード</h4>
+                    <p><strong>法務管理:</strong> 契約状況・訴訟進捗・知的財産管理</p>
+                    <p><strong>行政手続き:</strong> 申請状況・承認フロー・処理進捗</p>
+                    <p><strong>コンプライアンス:</strong> 規制準拠状況・リスク指標・監査結果</p>
+                    <p><strong>文書管理:</strong> 文書数・検索統計・アーカイブ状況</p>
+                    <p><strong>自動化:</strong> ワークフロー進捗・自動処理統計</p>
+                    <p><strong>監査・報告:</strong> 監査ログ・報告書・アラート</p>
+                </div>
+            </div>
+            
+            <!-- 将来計画 -->
+            <div class="section">
+                <h2> 将来計画</h2>
+                <h3>短期目標 (6ヶ月)</h3>
+                <ul>
+                    <li>ワークフロー自動化の強化・効率化</li>
+                    <li>文書管理機能の拡充・検索精度向上</li>
+                    <li>コンプライアンス監視機能の強化</li>
+                    <li>ユーザーインターフェースの改善</li>
+                </ul>
+                
+                <h3>中期目標 (1-2年)</h3>
+                <ul>
+                    <li>AI技術の導入・自動化の高度化</li>
+                    <li>ブロックチェーン技術の活用・透明性向上</li>
+                    <li>他行政システムとの連携・統合の拡大</li>
+                    <li>国際標準・規格への準拠・認証取得</li>
+                </ul>
+                
+                <h3>長期目標 (3-5年)</h3>
+                <ul>
+                    <li>完全デジタル化・ペーパーレス化の実現</li>
+                    <li>次世代AI技術（AGI）の統合</li>
+                    <li>グローバル法務・行政標準への対応</li>
+                    <li>国際法務・行政システムとの連携</li>
+                </ul>
+            </div>
+            
+            
+        </div>
+    </div>
+</body>
+</html> 
+

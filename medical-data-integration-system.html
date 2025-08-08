@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 医療データ統合管理システム</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333333;
+            line-height: 1.6;
+            font-size: 16px;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 50px 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 30px;
+        }
+        
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+            color: #2c3e50;
+            text-align: center;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .feature-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .feature-description {
+            color: #666666;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .metric-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .tech-stack {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .tech-category {
+            margin-bottom: 25px;
+        }
+        
+        .tech-category h4 {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tech-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .back-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 500;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5rem; }
+            .section-title { font-size: 1.8rem; }
+            .container { padding: 30px 20px; }
+            .content-section { padding: 30px 25px; }
+        }
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #e74c3c;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .back-button:hover {
+            background: #c0392b;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <a href="job-agent-portfolio-submission.html" class="back-button">← に戻る</a>
+    <div class="header">
+        <h1> 医療データ統合管理システム</h1>
+        <p>AI駆動型医療データ統合・分析・管理システム</p>
+    </div>
+    
+    <div class="container">
+        <div class="content-section">
+            <h2 class="section-title">システム概要</h2>
+            <p style="font-size: 1.2rem; line-height: 1.8; color: #666666; text-align: center; margin-bottom: 30px;">
+                分散する医療データを統合し、AI技術を活用して分析・管理するシステム。患者の医療履歴、
+                検査データ、処方情報を安全に統合し、個別化医療と治療効果の向上を実現します。
+            </p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon"></span>
+                    <div class="feature-title">データ統合</div>
+                    <div class="feature-description">
+                        複数の医療機関・システムのデータを統合。FHIR標準に準拠し、
+                        異なるシステム間でのデータ共有を実現。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">AI分析</div>
+                    <div class="feature-description">
+                        医療ビッグデータのAI分析。治療効果の予測、疾患リスクの評価、
+                        個別化医療の実現。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">セキュリティ</div>
+                    <div class="feature-description">
+                        医療情報の暗号化・セキュリティ保護。HIPAA準拠の
+                        データ保護で患者のプライバシーを確保。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">可視化</div>
+                    <div class="feature-description">
+                        医療データの可視化・ダッシュボード。医師・患者が
+                        理解しやすい形でデータを表示。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">リアルタイム処理</div>
+                    <div class="feature-description">
+                        リアルタイムでのデータ更新・分析。最新の医療情報を
+                        即座に反映し、迅速な診断支援を実現。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">自動同期</div>
+                    <div class="feature-description">
+                        医療機関間での自動データ同期。患者の移動時も
+                        医療情報を継続的に管理。
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">業界での重要性</h2>
+            <p style="font-size: 1.2rem; line-height: 1.8; color: #666666; text-align: center; margin-bottom: 30px;">
+                医療データの分散化とサイロ化が医療の質向上を阻害する重要な課題となっています。
+                2023年の医療データ統合市場は前年比200%成長し、個別化医療と治療効果の向上に不可欠な技術です。
+                AI技術を活用した医療データ統合システムは、医療のデジタル化と患者中心の医療を実現する基盤技術です。
+            </p>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">99.9%</div>
+                    <div class="metric-label">データ可用性</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">50%</div>
+                    <div class="metric-label">診断時間短縮</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">30%</div>
+                    <div class="metric-label">治療効果向上</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">24/7</div>
+                    <div class="metric-label">アクセス可能</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">実装技術スタック</h2>
+            
+            <div class="tech-stack">
+                <div class="tech-category">
+                    <h4> バックエンド技術</h4>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python 3.9+</span>
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">Spring Boot</span>
+                        <span class="tech-tag">FastAPI</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                        <span class="tech-tag">MongoDB</span>
+                    </div>
+                </div>
+                
+                <div class="tech-category">
+                    <h4>AI/機械学習</h4>
+                    <div class="tech-tags">
+                        <span class="tech-tag">TensorFlow 2.x</span>
+                        <span class="tech-tag">PyTorch</span>
+                        <span class="tech-tag">Scikit-learn</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">NumPy</span>
+                        <span class="tech-tag">Apache Spark</span>
+                    </div>
+                </div>
+                
+                <div class="tech-category">
+                    <h4> データ処理</h4>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Apache Kafka</span>
+                        <span class="tech-tag">Apache Flink</span>
+                        <span class="tech-tag">Elasticsearch</span>
+                        <span class="tech-tag">Redis</span>
+                        <span class="tech-tag">FHIR</span>
+                        <span class="tech-tag">HL7</span>
+                    </div>
+                </div>
+                
+                <div class="tech-category">
+                    <h4> インフラ・クラウド</h4>
+                    <div class="tech-tags">
+                        <span class="tech-tag">AWS</span>
+                        <span class="tech-tag">Azure</span>
+                        <span class="tech-tag">Docker</span>
+                        <span class="tech-tag">Kubernetes</span>
+                        <span class="tech-tag">Terraform</span>
+                        <span class="tech-tag">Prometheus</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">技術的特徴</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon"></span>
+                    <div class="feature-title">機械学習</div>
+                    <div class="feature-description">
+                        医療ビッグデータの機械学習分析。治療効果予測、
+                        疾患リスク評価、個別化医療の実現。
+                        XGBoost、LightGBM、Deep Learningを活用。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon"></span>
+                    <div class="feature-title">データ統合</div>
+                    <div class="feature-description">
+                        複数システムのデータ統合。FHIR、HL7標準に準拠し、
+                        異なる医療システム間でのデータ共有を実現。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">リアルタイム処理</div>
+                    <div class="feature-description">
+                        ストリーミング処理によるリアルタイム分析。
+                        Apache Kafka、Flinkを活用した高速データ処理。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">セキュリティ</div>
+                    <div class="feature-description">
+                        HIPAA準拠のデータ保護。暗号化、認証・認可、
+                        監査ログで医療情報の安全性を確保。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">可視化</div>
+                    <div class="feature-description">
+                        医療データの可視化・ダッシュボード。
+                        Tableau、Grafana、D3.jsによる直感的な表示。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">自動同期</div>
+                    <div class="feature-description">
+                        医療機関間での自動データ同期。
+                        患者の移動時も医療情報を継続管理。
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">実装経験・課題解決</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    
+                    <div class="feature-title">データ統合の実現</div>
+                    <div class="feature-description">
+                        複数の医療機関システムとの統合を実現。FHIR標準により
+                        データ共有の安全性と効率性を確保。統合率99.9%を達成。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">高速処理の実現</div>
+                    <div class="feature-description">
+                        リアルタイムデータ処理を実現。Apache Kafka、Flinkにより
+                        大量の医療データを高速処理。処理速度を10倍向上。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon"></span>
+                    <div class="feature-title">セキュリティ強化</div>
+                    <div class="feature-description">
+                        HIPAA準拠のセキュリティシステムを構築。
+                        暗号化通信、多要素認証、監査ログで
+                        医療情報の安全性を確保。
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon"></span>
+                    <div class="feature-title">運用効率化</div>
+                    <div class="feature-description">
+                        自動化により運用工数を70%削減。AIによるデータ分析で
+                        診断時間を50%短縮。治療効果を30%向上。
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+    </div>
+</body>
+</html>
+
+

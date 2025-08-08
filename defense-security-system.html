@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>防衛システム</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #ffffff;
+            color: #333333;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 60px 0 40px 0;
+            text-align: center;
+        }
+        .header h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+        .header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: #ecf0f1;
+            font-weight: 400;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .main-panel {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid #e1e8ed;
+        }
+        .panel-title {
+            font-family: 'Inter', sans-serif;
+            color: #2c3e50;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+            text-align: center;
+        }
+        .panel-content p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            text-align: left;
+            color: #555555;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        .feature-card {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 30px 25px;
+            border: 1px solid #e1e8ed;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-color: #3498db;
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: block;
+            color: #3498db;
+        }
+        .feature-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        .feature-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #555555;
+            margin-bottom: 20px;
+        }
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #e74c3c;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        .back-button:hover {
+            background: #c0392b;
+            transform: translateY(-1px);
+        }
+        .spec-link {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        .spec-link:hover {
+            background: #229954;
+            transform: translateY(-1px);
+        }
+        .tech-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid #e1e8ed;
+        }
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .tech-item {
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 6px;
+            border: 1px solid #e1e8ed;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .tech-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .tech-name {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        .tech-description {
+            font-size: 0.9rem;
+            color: #555555;
+        }
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.2rem; }
+            .panel-title { font-size: 1.6rem; }
+            .feature-grid { grid-template-columns: 1fr; }
+            .tech-grid { grid-template-columns: repeat(2, 1fr); }
+            .container { padding: 20px 15px; }
+            .main-panel { padding: 25px 20px; }
+        }
+        @media (max-width: 480px) {
+            .header h1 { font-size: 1.8rem; }
+            .header p { font-size: 1rem; }
+            .feature-card { padding: 20px 15px; }
+            .feature-title { font-size: 1.1rem; }
+            .feature-description { font-size: 0.9rem; }
+            .tech-grid { grid-template-columns: 1fr; }
+            .back-button { top: 15px; left: 15px; padding: 10px 15px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <a href="job-agent-portfolio-submission.html" class="back-button">← 戻る</a>
+    <div class="header">
+        <h1>防衛システム</h1>
+        <p>包括的な防衛システムの構築 - 脅威検知・不正アクセス防止・暗号化技術を統合した実用的セキュリティプラットフォーム</p>
+    </div>
+    
+    <div class="container">
+        <!-- システム概要 -->
+        <div class="main-panel">
+            <h2 class="panel-title">システム概要</h2>
+            <div class="panel-content">
+                <p>防衛システムは、組織や国家レベルのセキュリティを保護するための包括的なセキュリティプラットフォームです。脅威検知、不正アクセス防止、暗号化技術を統合し、リアルタイムでのセキュリティ監視と自動対応機能を提供します。</p>
+                <p>本システムは、AI技術を活用した高度な脅威検知機能と、多層防御アーキテクチャにより、様々なサイバー攻撃から保護します。また、コンプライアンス要件にも対応し、セキュリティ監査とレポート機能を提供します。</p>
+            </div>
+        </div>
+
+        <!-- 主要機能 -->
+        <div class="main-panel">
+            <h2 class="panel-title">主要機能</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    
+                    <div class="feature-title">脅威検知・分析</div>
+                    <div class="feature-description">
+                        AI技術を活用した高度な脅威検知システム。異常検知、パターン認識、機械学習により、未知の脅威も検出可能
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">不正アクセス防止</div>
+                    <div class="feature-description">
+                        多層防御による不正アクセス防止。ファイアウォール、IDS/IPS、アクセス制御を統合
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">暗号化技術</div>
+                    <div class="feature-description">
+                        データ保護のための高度な暗号化技術。転送時・保存時の暗号化、鍵管理システム
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">セキュリティ監視</div>
+                    <div class="feature-description">
+                        リアルタイムセキュリティ監視とダッシュボード。脅威の可視化と分析機能
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">自動対応</div>
+                    <div class="feature-description">
+                        脅威検知時の自動対応機能。インシデントの自動分類と対応策の実行
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    
+                    <div class="feature-title">コンプライアンス</div>
+                    <div class="feature-description">
+                        各種セキュリティ規格への対応。ISO 27001、NIST、PCI DSS等の要件を満たす
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 技術仕様 -->
+        <div class="tech-section">
+            <h2 class="panel-title">技術仕様</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-name">フロントエンド</div>
+                    <div class="tech-description">React.js, TypeScript, Material-UI</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">バックエンド</div>
+                    <div class="tech-description">Node.js, Express.js, Python</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">データベース</div>
+                    <div class="tech-description">PostgreSQL, Redis</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">AI/ML</div>
+                    <div class="tech-description">TensorFlow, PyTorch, Scikit-learn</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">セキュリティ</div>
+                    <div class="tech-description">SSL/TLS, OAuth2, JWT</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">監視</div>
+                    <div class="tech-description">Prometheus, Grafana, ELK Stack</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 実装例 -->
+        <div class="main-panel">
+            <h2 class="panel-title">実装例</h2>
+            <div class="panel-content">
+                <h3>脅威検知システムの実装例</h3>
+                <div class="code-block">
+// 脅威検知システムの実装例
+class ThreatDetectionSystem {
+    constructor() {
+        this.mlModel = new TensorFlowModel();
+        this.anomalyDetector = new AnomalyDetector();
+        this.patternRecognizer = new PatternRecognizer();
+    }
+
+    async detectThreat(securityEvent) {
+        // 機械学習による脅威検知
+        const mlScore = await this.mlModel.predict(securityEvent);
+        
+        // 異常検知
+        const anomalyScore = this.anomalyDetector.detect(securityEvent);
+        
+        // パターン認識
+        const patternScore = this.patternRecognizer.analyze(securityEvent);
+        
+        // 総合スコアの計算
+        const totalScore = this.calculateTotalScore(mlScore, anomalyScore, patternScore);
+        
+        return {
+            threatLevel: totalScore > 0.8 ? 'HIGH' : totalScore > 0.5 ? 'MEDIUM' : 'LOW',
+            confidence: totalScore,
+            details: {
+                mlScore,
+                anomalyScore,
+                patternScore
+            }
+        };
+    }
+
+    calculateTotalScore(mlScore, anomalyScore, patternScore) {
+        return (mlScore * 0.4 + anomalyScore * 0.3 + patternScore * 0.3);
+    }
+}
+
+// 自動対応システムの実装例
+class AutoResponseSystem {
+    constructor() {
+        this.responseActions = new Map();
+        this.setupResponseActions();
+    }
+
+    setupResponseActions() {
+        this.responseActions.set('MALWARE_DETECTED', async (threat) => {
+            await this.isolateAffectedSystem(threat.target);
+            await this.quarantineFile(threat.filePath);
+            await this.notifySecurityTeam(threat);
+        });
+
+        this.responseActions.set('UNAUTHORIZED_ACCESS', async (threat) => {
+            await this.blockIP(threat.sourceIP);
+            await this.terminateSession(threat.sessionId);
+            await this.logSecurityEvent(threat);
+        });
+    }
+
+    async executeResponse(threat) {
+        const action = this.responseActions.get(threat.type);
+        if (action) {
+            await action(threat);
+            console.log(`自動対応実行: ${threat.type}`);
+        }
+    }
+}
+                </div>
+
+                <h3>セキュリティ監視ダッシュボードの実装例</h3>
+                <div class="code-block">
+// セキュリティ監視ダッシュボードの実装例
+class SecurityDashboard {
+    constructor() {
+        this.metrics = new SecurityMetrics();
+        this.alerts = new SecurityAlerts();
+        this.visualizations = new SecurityVisualizations();
+    }
+
+    async updateDashboard() {
+        // リアルタイムメトリクスの更新
+        const metrics = await this.metrics.getCurrentMetrics();
+        
+        // アラートの処理
+        const alerts = await this.alerts.getActiveAlerts();
+        
+        // 可視化の更新
+        await this.visualizations.updateCharts(metrics);
+        await this.visualizations.updateAlerts(alerts);
+        
+        // ダッシュボードの更新
+        this.updateUI(metrics, alerts);
+    }
+
+    updateUI(metrics, alerts) {
+        // リアルタイムUI更新
+        document.getElementById('threat-count').textContent = metrics.threatCount;
+        document.getElementById('incident-count').textContent = metrics.incidentCount;
+        document.getElementById('response-time').textContent = metrics.avgResponseTime;
+        
+        // アラートリストの更新
+        this.updateAlertList(alerts);
+    }
+}
+
+// 暗号化システムの実装例
+class EncryptionSystem {
+    constructor() {
+        this.algorithm = 'AES-256-GCM';
+        this.keyManager = new KeyManager();
+    }
+
+    async encryptData(data, keyId) {
+        const key = await this.keyManager.getKey(keyId);
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        
+        const encryptedData = await crypto.subtle.encrypt(
+            {
+                name: this.algorithm,
+                iv: iv
+            },
+            key,
+            new TextEncoder().encode(data)
+        );
+        
+        return {
+            encryptedData: Array.from(new Uint8Array(encryptedData)),
+            iv: Array.from(iv),
+            keyId: keyId
+        };
+    }
+
+    async decryptData(encryptedData, keyId, iv) {
+        const key = await this.keyManager.getKey(keyId);
+        
+        const decryptedData = await crypto.subtle.decrypt(
+            {
+                name: this.algorithm,
+                iv: new Uint8Array(iv)
+            },
+            key,
+            new Uint8Array(encryptedData)
+        );
+        
+        return new TextDecoder().decode(decryptedData);
+    }
+}
+                </div>
+            </div>
+        </div>
+
+</body>
+</html> 
+

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>再生医療システム</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f8f9fa;
+            color: #333333;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        .header {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 60px 0 40px 0;
+            text-align: center;
+        }
+        .header h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+        .header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: #ecf0f1;
+            font-weight: 400;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .section {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid #e1e8ed;
+        }
+        .section h2 {
+            font-family: 'Inter', sans-serif;
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        .section h3 {
+            font-family: 'Inter', sans-serif;
+            color: #34495e;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .section p {
+            margin-bottom: 15px;
+            font-size: 1rem;
+            color: #555555;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #ecf0f1;
+            color: #555555;
+        }
+        .feature-list li:before {
+            content: " ";
+            margin-right: 10px;
+        }
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .tech-card {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 20px;
+            border: 1px solid #e1e8ed;
+        }
+        .tech-card h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        .dashboard-preview {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #e74c3c;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .back-button:hover {
+            background: #c0392b;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.2rem; }
+            .section { padding: 25px 20px; }
+            .tech-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <a href="job-agent-portfolio-submission.html" class="back-button">← に戻る</a>
+    <div class="header">
+        <h1>再生医療システム</h1>
+        <p>再生医療・細胞治療・組織再生を統合した再生医療システム。AI分析・治療提案・研究支援機能を実装</p>
+    </div>
+    
+    <div class="container">
+        <!-- システム概要 -->
+        <div class="section">
+            <h2>システム概要</h2>
+            <p>再生医療システムは、最新の再生医療技術・AI分析・細胞治療を統合した再生医療プラットフォームです。AI分析・治療提案・研究支援機能を備え、再生医療の進歩を支援します。</p>
+            
+            <h3>主要機能</h3>
+            <ul class="feature-list">
+                <li>AI再生医療分析システム</li>
+                <li>細胞治療・最適化システム</li>
+                <li>組織再生支援システム</li>
+                <li>患者データ管理システム</li>
+                <li>医療研究支援システム</li>
+                <li>国際研究連携システム</li>
+                <li>治療効果予測システム</li>
+            </ul>
+        </div>
+
+        <!-- 技術仕様 -->
+        <div class="section">
+            <h2>技術仕様</h2>
+            
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h4>フロントエンド技術</h4>
+                    <ul>
+                        <li>React.js + TypeScript</li>
+                        <li>Material-UI + Redux</li>
+                        <li>WebSocket (リアルタイム通信)</li>
+                        <li>D3.js (医療データ可視化)</li>
+                        <li>Three.js (3D細胞可視化)</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-card">
+                    <h4>バックエンド技術</h4>
+                    <ul>
+                        <li>Node.js + Express.js</li>
+                        <li>Python + FastAPI</li>
+                        <li>PostgreSQL + Redis</li>
+                        <li>Apache Kafka (メッセージング)</li>
+                        <li>GraphQL + Elasticsearch</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-card">
+                    <h4>AI・機械学習</h4>
+                    <ul>
+                        <li>TensorFlow + PyTorch</li>
+                        <li>再生医療AIモデル</li>
+                        <li>治療効果予測アルゴリズム</li>
+                        <li>自然言語処理 (NLP)</li>
+                        <li>強化学習 (RL)</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-card">
+                    <h4>再生医療技術</h4>
+                    <ul>
+                        <li>AI分析システム</li>
+                        <li>細胞治療アルゴリズム</li>
+                        <li>組織再生支援システム</li>
+                        <li>医療データ分析</li>
+                        <li>統合医療研究</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 実装例 -->
+        <div class="section">
+            <h2>実装例</h2>
+            
+            <h3>AI再生医療分析システム</h3>
+            <div class="code-block">
+// AI再生医療分析システム
+class AIRegenerativeMedicineSystem {
+    constructor() {
+        this.medicineAI = new RegenerativeMedicineAI();
+        this.cellAnalyzer = new CellAnalyzer();
+        this.treatmentRecommender = new TreatmentRecommender();
+    }
+    
+    async analyzeRegenerativeMedicine(patientData) {
+        // 細胞分析
+        const cellAnalysis = await this.cellAnalyzer.analyze(patientData.cells);
+        
+        // AI再生医療分析
+        const analysis = await this.medicineAI.analyze(cellAnalysis);
+        
+        // 治療提案
+        const treatment = await this.treatmentRecommender.recommend(analysis);
+        
+        return {
+            analysis: analysis,
+            confidence: analysis.confidence,
+            treatment: treatment,
+            regeneration: analysis.regeneration
+        };
+    }
+    
+    async analyzeCells(cellData) {
+        // 細胞分析
+        return await this.cellAnalyzer.process(cellData);
+    }
+    
+    async recommendTreatment(analysis) {
+        // 治療提案
+        return await this.treatmentRecommender.getRecommendation(analysis);
+    }
+}
+            </div>
+            
+            <h3>組織再生支援システム</h3>
+            <div class="code-block">
+// 組織再生支援システム
+class TissueRegenerationSupportSystem {
+    constructor() {
+        this.tissueAnalyzer = new TissueAnalyzer();
+        this.regenerationDetector = new RegenerationDetector();
+        this.supportRecommender = new SupportRecommender();
+    }
+    
+    async supportRegeneration(regenerationData) {
+        // 組織分析
+        const tissueAnalysis = await this.tissueAnalyzer.analyze(regenerationData);
+        
+        // 再生検出
+        const regeneration = await this.regenerationDetector.detect(tissueAnalysis);
+        
+        // 支援提案
+        const supportRecommendations = await this.supportRecommender.recommend(regeneration);
+        
+        return {
+            analysis: tissueAnalysis,
+            regeneration: regeneration,
+            recommendations: supportRecommendations,
+            insights: tissueAnalysis.insights
+        };
+    }
+    
+    async detectRegeneration(analysis) {
+        // 再生検出
+        return await this.regenerationDetector.process(analysis);
+    }
+    
+    async recommendSupport(regeneration) {
+        // 支援提案
+        return await this.supportRecommender.getRecommendations(regeneration);
+    }
+}
+            </div>
+        </div>
+
+        <!-- 管理ダッシュボード -->
+        <div class="section">
+            <h2>管理ダッシュボード</h2>
+            <div class="dashboard-preview">
+                <h3>再生医療システム ダッシュボード</h3>
+                <p>再生医療・細胞治療・組織再生の統合管理画面</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px;">
+                        <h4>患者数</h4>
+                        <p>現在: 200名</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px;">
+                        <h4>治療案件</h4>
+                        <p>進行中: 15件</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px;">
+                        <h4>分析精度</h4>
+                        <p>精度: 88%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 今後の展開 -->
+        <div class="section">
+            <h2>今後の展開</h2>
+            <ul class="feature-list">
+                <li>完全自律型再生医療システムの開発</li>
+                <li>国際再生医療連携の実現</li>
+                <li>次世代医療AIの実装</li>
+                <li>細胞治療システムの統合</li>
+                <li>個別化医療の実現</li>
+                <li>予防医療システムの構築</li>
+            </ul>
+        </div>
+        
+    </div>
+</body>
+</html> 
+

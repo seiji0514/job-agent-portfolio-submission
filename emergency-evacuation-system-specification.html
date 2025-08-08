@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>緊急避難システム技術仕様書</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f8f9fa;
+            color: #333333;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        .header {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            padding: 60px 0 40px 0;
+            text-align: center;
+        }
+        .header h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+        .header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: #ecf0f1;
+            font-weight: 400;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .section {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid #e1e8ed;
+        }
+        .section h2 {
+            font-family: 'Inter', sans-serif;
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        .section h3 {
+            font-family: 'Inter', sans-serif;
+            color: #34495e;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .section p {
+            margin-bottom: 15px;
+            font-size: 1rem;
+            color: #555555;
+        }
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .spec-table th, .spec-table td {
+            border: 1px solid #e1e8ed;
+            padding: 12px;
+            text-align: left;
+        }
+        .spec-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        .architecture-diagram {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #e74c3c;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .back-button:hover {
+            background: #c0392b;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .back-link {
+            display: inline-block;
+            background: #f39c12;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        .back-link:hover {
+            background: #e67e22;
+            transform: translateY(-1px);
+        }
+        .requirement-list {
+            list-style: none;
+            padding: 0;
+        }
+        .requirement-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #ecf0f1;
+            color: #555555;
+        }
+        .requirement-list li:before {
+            content: " ";
+            margin-right: 10px;
+        }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.2rem; }
+            .section { padding: 25px 20px; }
+            .spec-table { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <a href="job-agent-portfolio-submission.html" class="back-button">← に戻る</a>
+    <div class="header">
+        <h1> 緊急避難システム技術仕様書</h1>
+        <p>避難誘導・安全確保・統合制御を統合した緊急避難システム。自動誘導・安全監視・統合制御機能を実装</p>
+    </div>
+    
+    <div class="container">
+        <!-- システム概要 -->
+        <div class="section">
+            <h2>システム概要</h2>
+            <p>緊急避難システムは、緊急事態発生時の安全な避難を支援する包括的な避難誘導システムです。自動誘導・安全監視・統合制御機能を備え、効率的で安全な避難を実現します。</p>
+            
+            <h3>設計思想</h3>
+            <h4>1.2.1 緊急避難設計思想</h4>
+            <ul class="requirement-list">
+                <li><strong>安全避難:</strong> 緊急事態時の安全な避難誘導・制御システム</li>
+                <li><strong>リアルタイム誘導:</strong> 24時間365日の継続的避難誘導監視</li>
+                <li><strong>自動誘導:</strong> 緊急事態への自動避難誘導・制御システム</li>
+                <li><strong>統合管理:</strong> 複数避難経路の統合による一元管理</li>
+            </ul>
+            
+            <h4>1.2.2 AI・機械学習設計思想</h4>
+            <ul class="requirement-list">
+                <li><strong>経路最適化:</strong> 複雑な避難経路を継続的に学習・最適化</li>
+                <li><strong>安全検知:</strong> 既知・未知の危険箇所を自動検知</li>
+                <li><strong>予測的誘導:</strong> 避難状況を予測し先制的誘導を実現</li>
+                <li><strong>自動誘導:</strong> AIは人間の判断を支援し、自動誘導を実現</li>
+            </ul>
+            
+            <h4>1.2.3 システム設計思想</h4>
+            <ul class="requirement-list">
+                <li><strong>高可用性:</strong> 24時間365日の継続的な稼働を実現</li>
+                <li><strong>低遅延性:</strong> 緊急事態検知から誘導までの超高速処理</li>
+                <li><strong>データ統合:</strong> 多様なセンサーデータソースからの情報統合</li>
+                <li><strong>スケーラビリティ:</strong> 大規模避難対応に対応する柔軟な拡張性</li>
+            </ul>
+            
+            <h4>1.2.4 運用設計思想</h4>
+            <ul class="requirement-list">
+                <li><strong>自動化:</strong> 避難誘導プロセスの自動化により、誘導チームが戦略的活動に集中</li>
+                <li><strong>リアルタイム対応:</strong> 緊急事態への即座の誘導対応を実現</li>
+                <li><strong>品質監視:</strong> 避難誘導精度の継続的監視と改善</li>
+                <li><strong>安全性確保:</strong> 安全な避難誘導システムの運用</li>
+            </ul>
+            
+            <h3> 主要機能</h3>
+            <ul class="requirement-list">
+                <li>リアルタイム避難経路計算・最適化</li>
+                <li>自動避難誘導・音声案内システム</li>
+                <li>避難者位置追跡・管理システム</li>
+                <li>安全監視・危険箇所検知</li>
+                <li>避難所管理・収容能力監視</li>
+                <li>緊急通信・連絡システム</li>
+                <li>避難完了確認・事後分析</li>
+            </ul>
+        </div>
+
+        <!-- システムアーキテクチャ -->
+        <div class="section">
+            <h2> システムアーキテクチャ</h2>
+            
+            <div class="architecture-diagram">
+                <h3> 緊急避難システム アーキテクチャ</h3>
+                <p>レイヤードアーキテクチャによる統合避難誘導システム</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px;">
+                        <h4> プレゼンテーション層</h4>
+                        <p>React.js + TypeScript</p>
+                        <p>Material-UI + Redux</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px;">
+                        <h4>API層</h4>
+                        <p>Node.js + Express.js</p>
+                        <p>Python + FastAPI</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px;">
+                        <h4> AI処理層</h4>
+                        <p>TensorFlow + PyTorch</p>
+                        <p>経路最適化アルゴリズム</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px;">
+                        <h4>データ層</h4>
+                        <p>PostgreSQL + Redis</p>
+                        <p>Elasticsearch</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 機能仕様 -->
+        <div class="section">
+            <h2> 機能仕様</h2>
+            
+            <h3>避難経路最適化システム</h3>
+            <div class="code-block">
+// 避難経路最適化システム
+class EvacuationRouteOptimizer {
+    constructor() {
+        this.graph = new EvacuationGraph();
+        this.aiModel = new RouteOptimizationAI();
+        this.safetyAnalyzer = new SafetyAnalyzer();
+    }
+    
+    async calculateOptimalRoute(evacueeLocation, emergencyData) {
+        // リアルタイム経路最適化
+        const safetyMap = await this.safetyAnalyzer.analyzeSafety(emergencyData);
+        const optimalRoute = await this.aiModel.findOptimalRoute(
+            evacueeLocation,
+            safetyMap,
+            emergencyData.type
+        );
+        
+        return {
+            route: optimalRoute.path,
+            estimatedTime: optimalRoute.estimatedTime,
+            safetyLevel: optimalRoute.safetyLevel,
+            instructions: optimalRoute.instructions
+        };
+    }
+    
+    async updateRouteInRealTime(evacueeId, currentLocation, emergencyUpdates) {
+        // リアルタイム経路更新
+        const updatedRoute = await this.calculateOptimalRoute(currentLocation, emergencyUpdates);
+        await this.notifyEvacuee(evacueeId, updatedRoute);
+    }
+}
+            </div>
+            
+            <h3>避難者追跡・管理システム</h3>
+            <div class="code-block">
+// 避難者追跡・管理システム
+class EvacueeTrackingSystem {
+    constructor() {
+        this.evacuees = new Map();
+        this.shelters = new ShelterManager();
+        this.communicationSystem = new EmergencyCommunication();
+    }
+    
+    async trackEvacuee(evacueeId, location) {
+        // 避難者位置追跡
+        const evacuee = this.evacuees.get(evacueeId);
+        evacuee.currentLocation = location;
+        evacuee.lastUpdate = new Date();
+        
+        // 安全確認
+        const safetyStatus = await this.checkEvacueeSafety(evacuee);
+        if (!safetyStatus.isSafe) {
+            await this.triggerEmergencyAssistance(evacuee);
+        }
+        
+        // 避難所への到着確認
+        if (this.isNearShelter(location)) {
+            await this.registerAtShelter(evacuee);
+        }
+    }
+    
+    async checkEvacueeSafety(evacuee) {
+        return {
+            isSafe: true,
+            riskLevel: 'LOW',
+            recommendations: ['Continue following evacuation route']
+        };
+    }
+}
+            </div>
+        </div>
+
+        <!-- 技術要件 -->
+        <div class="section">
+            <h2>技術要件</h2>
+            
+            <h3>フロントエンド要件</h3>
+            <table class="spec-table">
+                <tr>
+                    <th>技術</th>
+                    <th>バージョン</th>
+                    <th>用途</th>
+                </tr>
+                <tr>
+                    <td>React.js</td>
+                    <td>18.x</td>
+                    <td>UIフレームワーク</td>
+                </tr>
+                <tr>
+                    <td>TypeScript</td>
+                    <td>5.x</td>
+                    <td>型安全性</td>
+                </tr>
+                <tr>
+                    <td>Material-UI</td>
+                    <td>5.x</td>
+                    <td>UIコンポーネント</td>
+                </tr>
+                <tr>
+                    <td>Redux</td>
+                    <td>4.x</td>
+                    <td>状態管理</td>
+                </tr>
+                <tr>
+                    <td>WebSocket</td>
+                    <td>-</td>
+                    <td>リアルタイム通信</td>
+                </tr>
+            </table>
+            
+            <h3>バックエンド要件</h3>
+            <table class="spec-table">
+                <tr>
+                    <th>技術</th>
+                    <th>バージョン</th>
+                    <th>用途</th>
+                </tr>
+                <tr>
+                    <td>Node.js</td>
+                    <td>18.x</td>
+                    <td>サーバーランタイム</td>
+                </tr>
+                <tr>
+                    <td>Express.js</td>
+                    <td>4.x</td>
+                    <td>Webフレームワーク</td>
+                </tr>
+                <tr>
+                    <td>Python</td>
+                    <td>3.11+</td>
+                    <td>AI処理</td>
+                </tr>
+                <tr>
+                    <td>FastAPI</td>
+                    <td>0.100+</td>
+                    <td>APIフレームワーク</td>
+                </tr>
+                <tr>
+                    <td>PostgreSQL</td>
+                    <td>15.x</td>
+                    <td>メインデータベース</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- データ仕様 -->
+        <div class="section">
+            <h2>データ仕様</h2>
+            
+            <h3>避難者データ構造</h3>
+            <div class="code-block">
+interface EvacueeData {
+    id: string;
+    name: string;
+    currentLocation: {
+        latitude: number;
+        longitude: number;
+        floor: number;
+    };
+    destination: {
+        shelterId: string;
+        estimatedArrivalTime: Date;
+    };
+    status: 'EVACUATING' | 'ARRIVED' | 'SAFE' | 'NEEDS_ASSISTANCE';
+    specialNeeds: string[];
+    lastUpdate: Date;
+    route: RouteSegment[];
+}
+            </div>
+            
+            <h3>避難経路データ構造</h3>
+            <div class="code-block">
+interface EvacuationRoute {
+    id: string;
+    startLocation: Location;
+    endLocation: Location;
+    segments: RouteSegment[];
+    estimatedDuration: number;
+    safetyLevel: 'LOW' | 'MEDIUM' | 'HIGH';
+    capacity: number;
+    currentOccupancy: number;
+    status: 'AVAILABLE' | 'CONGESTED' | 'CLOSED';
+}
+            </div>
+        </div>
+
+        <!-- AI・機械学習モデル -->
+        <div class="section">
+            <h2> AI・機械学習モデル</h2>
+            
+            <h3>避難経路最適化モデル</h3>
+            <ul class="requirement-list">
+                <li>経路最適化アルゴリズム (A* Algorithm)</li>
+                <li>群衆シミュレーション (Crowd Simulation)</li>
+                <li>時系列予測モデル (LSTM)</li>
+                <li>パターン認識モデル (CNN)</li>
+                <li>強化学習 (Q-Learning)</li>
+            </ul>
+            
+            <h3>モデル性能要件</h3>
+            <table class="spec-table">
+                <tr>
+                    <th>指標</th>
+                    <th>目標値</th>
+                    <th>測定方法</th>
+                </tr>
+                <tr>
+                    <td>経路最適化精度</td>
+                    <td>90%以上</td>
+                    <td>Route Efficiency</td>
+                </tr>
+                <tr>
+                    <td>避難時間予測精度</td>
+                    <td>85%以上</td>
+                    <td>Time Prediction Accuracy</td>
+                </tr>
+                <tr>
+                    <td>応答時間</td>
+                    <td>2秒以下</td>
+                    <td>End-to-End Latency</td>
+                </tr>
+                <tr>
+                    <td>可用性</td>
+                    <td>99.9%以上</td>
+                    <td>Uptime</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- API仕様 -->
+        <div class="section">
+            <h2> API仕様</h2>
+            
+            <h3>RESTful API</h3>
+            <div class="code-block">
+// 避難経路計算API
+POST /api/v1/evacuation/route
+{
+    "startLocation": Location,
+    "emergencyType": string,
+    "evacueeCount": number,
+    "specialNeeds": string[]
+}
+
+// 避難者追跡API
+PUT /api/v1/evacuation/track/{evacueeId}
+{
+    "location": Location,
+    "status": string,
+    "timestamp": string
+}
+
+// 避難所状況取得API
+GET /api/v1/evacuation/shelters
+Response: {
+    "shelters": Shelter[],
+    "totalCapacity": number,
+    "currentOccupancy": number
+}
+            </div>
+            
+            <h3>GraphQL API</h3>
+            <div class="code-block">
+type Evacuee {
+    id: ID!
+    name: String!
+    currentLocation: Location!
+    destination: Shelter!
+    status: EvacueeStatus!
+    route: [RouteSegment!]!
+}
+
+type Query {
+    evacuee(id: ID!): Evacuee
+    evacuees(filter: EvacueeFilter): [Evacuee!]!
+    evacuationStats: EvacuationStats!
+}
+
+type Mutation {
+    updateEvacueeLocation(id: ID!, location: LocationInput!): Evacuee!
+    calculateRoute(input: RouteInput!): EvacuationRoute!
+}
+            </div>
+        </div>
+
+        <!-- セキュリティ要件 -->
+        <div class="section">
+            <h2> セキュリティ要件</h2>
+            
+            <h3>認証・認可</h3>
+            <ul class="requirement-list">
+                <li>OAuth 2.0 + JWT認証</li>
+                <li>Role-Based Access Control (RBAC)</li>
+                <li>Multi-Factor Authentication (MFA)</li>
+                <li>API Key管理</li>
+            </ul>
+            
+            <h3>暗号化・通信</h3>
+            <ul class="requirement-list">
+                <li>TLS 1.3暗号化通信</li>
+                <li>AES-256データ暗号化</li>
+                <li>RSA-4096鍵交換</li>
+                <li>Secure WebSocket通信</li>
+            </ul>
+            
+            <h3>プライバシー保護</h3>
+            <ul class="requirement-list">
+                <li>個人情報の匿名化処理</li>
+                <li>GDPR準拠のデータ管理</li>
+                <li>データ最小化原則</li>
+                <li>同意管理システム</li>
+            </ul>
+        </div>
+
+        <!-- 運用・保守 -->
+        <div class="section">
+            <h2>運用・保守</h2>
+            
+            <h3>監視・ログ</h3>
+            <ul class="requirement-list">
+                <li>Prometheus + Grafana監視</li>
+                <li>ELK Stack (Elasticsearch, Logstash, Kibana)</li>
+                <li>Nagios監視システム</li>
+                <li>リアルタイムアラート</li>
+            </ul>
+            
+            <h3>バックアップ・復旧</h3>
+            <ul class="requirement-list">
+                <li>自動バックアップ (RTO: 4時間)</li>
+                <li>災害復旧計画 (RPO: 1時間)</li>
+                <li>地理的冗長性</li>
+                <li>定期復旧テスト</li>
+            </ul>
+            
+            <h3>パフォーマンス要件</h3>
+            <table class="spec-table">
+                <tr>
+                    <th>項目</th>
+                    <th>要件</th>
+                    <th>測定方法</th>
+                </tr>
+                <tr>
+                    <td>応答時間</td>
+                    <td>2秒以下</td>
+                    <td>95th percentile</td>
+                </tr>
+                <tr>
+                    <td>スループット</td>
+                    <td>500 req/sec</td>
+                    <td>Load testing</td>
+                </tr>
+                <tr>
+                    <td>可用性</td>
+                    <td>99.9%以上</td>
+                    <td>Uptime monitoring</td>
+                </tr>
+                <tr>
+                    <td>スケーラビリティ</td>
+                    <td>水平スケーリング</td>
+                    <td>Auto-scaling</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 将来拡張 -->
+        <div class="section">
+            <h2> 将来拡張</h2>
+            <ul class="requirement-list">
+                <li>AI予測による事前避難計画システムの実装</li>
+                <li>完全自動化・自律型避難誘導システムの開発</li>
+                <li>国際避難システムとの連携</li>
+                <li>量子コンピューティングによる高速経路計算</li>
+                <li>拡張現実（AR）による避難誘導表示</li>
+                <li>ブロックチェーンによる避難記録管理</li>
+                <li>5G/6G通信による超高速避難通信</li>
+                <li>衛星通信による広域避難対応</li>
+            </ul>
+        </div>
+        
+        
+    </div>
+</body>
+</html> 
+

@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="小川清志のAIシステム研究・開発実績ポートフォリオ。最先端AI技術を活用した革新的システム開発の包括的ポートフォリオ">
+    <meta name="keywords" content="AI, 機械学習, システム開発, フルスタックエンジニア, ポートフォリオ, 小川清志">
+    <meta name="author" content="小川清志 OGAWA SEIJI">
+    <meta property="og:title" content="AIシステム研究・開発実績 - 小川清志">
+    <meta property="og:description" content="最先端AI技術を活用した革新的システム開発の包括的ポートフォリオ">
+    <meta property="og:type" content="website">
+    <title>AIシステム研究・開発実績 - 小川清志</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333333;
+            line-height: 1.6;
+            font-size: 16px;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 50px 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+        
+        .header p {
+            font-size: 1.3rem;
+            color: #666666;
+            max-width: 900px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 50px 30px;
+        }
+        
+        .category-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .category-section:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        }
+        
+        .category-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            font-weight: 600;
+            color: #2c3e50;
+            text-align: center;
+            position: relative;
+        }
+        
+        .category-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+        
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .achievement-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .achievement-icon {
+            font-size: 3.5rem;
+            display: block;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .achievement-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .achievement-description {
+            color: #666666;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            text-align: justify;
+            font-size: 1.05rem;
+        }
+        
+        .achievement-link, .spec-link {
+            display: inline-block;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin: 8px;
+            text-align: center;
+            min-width: 160px;
+        }
+        
+        .achievement-link {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .achievement-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .spec-link {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .spec-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(240, 147, 251, 0.4);
+        }
+        
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .tech-spec-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .tech-spec-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .tech-spec-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .tech-spec-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .tech-spec-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .tech-spec-description {
+            color: #666666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 1200px) {
+            .tech-spec-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.8rem; }
+            .category-title { font-size: 2rem; }
+            .achievement-grid { grid-template-columns: 1fr; }
+            .achievement-card { padding: 30px; }
+            .button-container { flex-direction: column; }
+            .achievement-link, .spec-link { width: 100%; margin: 8px 0; }
+            .tech-spec-grid { grid-template-columns: 1fr; }
+        }
+        
+        @media (max-width: 480px) {
+            .header h1 { font-size: 2.2rem; }
+            .category-title { font-size: 1.8rem; }
+            .container { padding: 30px 20px; }
+            .category-section { padding: 30px 25px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>AIシステム研究・開発実績</h1>
+        <p>最先端AI技術を活用した革新的システム開発の包括的ポートフォリオ</p>
+        <div style="display: flex; justify-content: center; margin-top: 20px;">
+            <div style="text-align: center; padding: 20px; background: rgba(0, 0, 0, 0.7); border-radius: 10px; border: 2px solid rgba(255, 255, 255, 0.3); max-width: 400px;">
+                <p style="font-size: 1.3rem; font-weight: 600; color: #ffffff; margin: 0 0 8px 0; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);">作成者: 小川 清志 OGAWA SEIJI</p>
+                <p style="font-size: 1.1rem; color: #3498db; margin: 0; font-weight: 500; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);">フルスタックAIエンジニア</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 転職活動における技術実績 -->
+    <div class="category-section" style="margin-top: 30px;">
+        <h2 class="category-title">転職活動における技術実績</h2>
+        <div style="text-align: center; max-width: 1000px; margin: 0 auto; padding: 30px;">
+            <p style="font-size: 1.2rem; line-height: 1.8; color: #666666; margin-bottom: 25px;">このポートフォリオは、AI・機械学習技術の包括的な理解と実装能力を実証する研究・開発実績です。</p>
+            <p style="font-size: 1.1rem; line-height: 1.8; color: #666666; margin-bottom: 25px;">各システムは技術仕様書、実装計画、運用設計を含む包括的な技術研究プロジェクトとして構築されています。</p>
+        </div>
+    </div>
+    
+    <!-- 技術仕様書構成概要 -->
+    <div class="category-section" style="margin-top: 30px;">
+        <h2 class="category-title">技術仕様書構成概要</h2>
+        <div style="max-width: 1200px; margin: 0 auto; padding: 30px;">
+            
+            <!-- 1. 技術仕様書の構成概要 -->
+            <div style="margin-bottom: 40px;">
+                <h3 style="color: #2c3e50; font-size: 1.4rem; margin-bottom: 20px; border-left: 4px solid #3498db; padding-left: 15px;">1. 技術仕様書の構成概要</h3>
+                <div style="background: #f8f9fa; padding: 25px; border-radius: 10px; border-left: 4px solid #3498db;">
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        <li style="margin-bottom: 12px; padding-left: 20px; position: relative;">
+                            <strong style="color: #2c3e50;">システム概要:</strong> 目的、主要機能、設計思想
+                        </li>
+                        <li style="margin-bottom: 12px; padding-left: 20px; position: relative;">
+                            <strong style="color: #2c3e50;">技術要件:</strong> システム要件、技術スタック
+                        </li>
+                        <li style="margin-bottom: 12px; padding-left: 20px; position: relative;">
+                            <strong style="color: #2c3e50;">システムアーキテクチャ:</strong> 6層アーキテクチャ
+                        </li>
+                        <li style="margin-bottom: 12px; padding-left: 20px; position: relative;">
+                            <strong style="color: #2c3e50;">機能仕様:</strong> AI機能、データ処理、セキュリティ
+                        </li>
+                        <li style="margin-bottom: 12px; padding-left: 20px; position: relative;">
+                            <strong style="color: #2c3e50;">性能要件:</strong> 精度、応答時間、可用性
+                        </li>
+                        <li style="margin-bottom: 12px; padding-left: 20px; position: relative;">
+                            <strong style="color: #2c3e50;">セキュリティ要件:</strong> 認証、暗号化、コンプライアンス
+                        </li>
+                        <li style="margin-bottom: 12px; padding-left: 20px; position: relative;">
+                            <strong style="color: #2c3e50;">運用要件:</strong> 監視、バックアップ、テスト
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 2. 設計思想セクションの説明 -->
+            <div style="margin-bottom: 40px;">
+                <h3 style="color: #2c3e50; font-size: 1.4rem; margin-bottom: 20px; border-left: 4px solid #e74c3c; padding-left: 15px;">2. 設計思想セクションの説明</h3>
+                <div style="background: #f8f9fa; padding: 25px; border-radius: 10px; border-left: 4px solid #e74c3c;">
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        <li style="margin-bottom: 12px; padding-left: 20px; position: relative;">
+                            <strong style="color: #2c3e50;">システム固有の設計思想:</strong> 各システムの専門領域に特化した設計原則
+                        </li>
+                        <li style="margin-bottom: 12px; padding-left: 20px; position: relative;">
+                            <strong style="color: #2c3e50;">AI・機械学習設計思想:</strong> AI技術の各分野での活用原則
+                        </li>
+                        <li style="margin-bottom: 12px; padding-left: 20px; position: relative;">
+                            <strong style="color: #2c3e50;">システム設計思想:</strong> 高可用性、スケーラビリティ、統合性などの技術原則
+                        </li>
+                        <li style="margin-bottom: 12px; padding-left: 20px; position: relative;">
+                            <strong style="color: #2c3e50;">運用設計思想:</strong> 自動化、品質監視、コンプライアンス対応などの運用原則
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 3. 技術スタック概要 -->
+            <div style="margin-bottom: 40px;">
+                <h3 style="color: #2c3e50; font-size: 1.4rem; margin-bottom: 20px; border-left: 4px solid #27ae60; padding-left: 15px;">3. 技術スタック概要</h3>
+                <div style="background: #f8f9fa; padding: 25px; border-radius: 10px; border-left: 4px solid #27ae60;">
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        <li style="margin-bottom: 12px; padding-left: 20px; position: relative;">
+                            <strong style="color: #2c3e50;">フロントエンド技術:</strong> React.js、TypeScript、Material-UI
+                        </li>
+                        <li style="margin-bottom: 12px; padding-left: 20px; position: relative;">
+                            <strong style="color: #2c3e50;">バックエンド技術:</strong> Node.js、Express.js、FastAPI
+                        </li>
+                        <li style="margin-bottom: 12px; padding-left: 20px; position: relative;">
+                            <strong style="color: #2c3e50;">AI/ML技術:</strong> TensorFlow、PyTorch、Scikit-learn
+                        </li>
+                        <li style="margin-bottom: 12px; padding-left: 20px; position: relative;">
+                            <strong style="color: #2c3e50;">データベース技術:</strong> PostgreSQL、Redis、Elasticsearch
+                        </li>
+                        <li style="margin-bottom: 12px; padding-left: 20px; position: relative;">
+                            <strong style="color: #2c3e50;">インフラ技術:</strong> AWS、Docker、Kubernetes
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 技術仕様書の価値説明 -->
+            <div style="text-align: center; margin-top: 40px; padding: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; color: white;">
+                <h3 style="margin-bottom: 20px; font-size: 1.3rem;">技術仕様書の価値</h3>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 0;">
+                    各技術仕様書は、システム設計から実装、運用までを包括的にカバーする詳細な技術文書です。<br>
+                    設計思想、技術要件、アーキテクチャ、性能要件を明確に定義し、実装可能なレベルまで詳細化しています。
+                </p>
+            </div>
+            
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- セキュリティ・防衛システム -->
+        <div class="category-section">
+            <h2 class="category-title">セキュリティ・防衛システム</h2>
+            <div class="achievement-grid">
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">防衛システム</div>
+                    <div class="achievement-description">
+                        多層防御・リアルタイム監視・自動対応を統合した防衛システム。脅威検知・自動防御・統合制御機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="defense-security-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="defense-security-system-specification.html" class="spec-link">防衛システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">ホワイトハッカー統合システム</div>
+                    <div class="achievement-description">
+                        ホワイトハッカー・セキュリティ監査・脆弱性診断を統合したホワイトハッカーシステム。自動診断・監査支援・統合制御機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="white-hat-hacker-integrated-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="white-hacker-integration-system-specification.html" class="spec-link">ホワイトハッカー統合システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">情報セキュリティ対策システム</div>
+                    <div class="achievement-description">
+                        情報セキュリティ・脅威対策・データ保護を統合した情報セキュリティシステム。自動監視・脅威検知・統合制御機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="information-security-defense-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="information-security-defense-system-specification.html" class="spec-link">情報セキュリティ対策システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">サイバーセキュリティシステム</div>
+                    <div class="achievement-description">
+                        サイバーセキュリティ・ネットワーク防御・脅威対策を統合したサイバーセキュリティシステム。自動防御・脅威検知・統合制御機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="cybersecurity-defense-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="cybersecurity-system-specification.html" class="spec-link">サイバーセキュリティシステム技術仕様書</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 災害予測・制御システム -->
+        <div class="category-section">
+            <h2 class="category-title">災害予測・制御システム</h2>
+            <div class="achievement-grid">
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">自然災害予測システム</div>
+                    <div class="achievement-description">
+                        地震・津波・台風予測・早期警報を統合した自然災害予測システム。リアルタイム監視・予測分析・警報機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="natural-disaster-prediction-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="natural-disaster-prediction-system-specification.html" class="spec-link">自然災害予測システム技術仕様書</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 交通・制御システム -->
+        <div class="category-section">
+            <h2 class="category-title">交通・制御システム</h2>
+            <div class="achievement-grid">
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">交通管理システム</div>
+                    <div class="achievement-description">
+                        交通制御・信号最適化・渋滞予測を統合した交通管理システム。リアルタイム制御・最適化・予測機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="traffic-management-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="traffic-management-system-specification.html" class="spec-link">交通管理システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">自動制御システム</div>
+                    <div class="achievement-description">
+                        自動制御・AI判断・最適化を統合した自動制御システム。自律制御・AI判断・最適化機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="automation-control-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="automation-control-system-specification.html" class="spec-link">自動制御システム技術仕様書</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 特殊任務システム -->
+        <div class="category-section">
+            <h2 class="category-title">特殊任務システム</h2>
+            <div class="achievement-grid">
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">特殊任務統合システム</div>
+                    <div class="achievement-description">
+                        特殊任務・統合制御・自動対応を統合した特殊任務システム。リアルタイム監視・自動制御・統合管理機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="special-mission-integrated-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="special-mission-integrated-system-specification.html" class="spec-link">特殊任務統合システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">高性能特殊任務統合システム</div>
+                    <div class="achievement-description">
+                        高性能処理・特殊任務・統合制御を統合した高性能特殊任務システム。高速処理・自動制御・統合管理機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="high-performance-special-mission-integrated-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="high-performance-special-mission-integrated-system-specification.html" class="spec-link">高性能特殊任務統合システム技術仕様書</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 多言語・翻訳システム -->
+        <div class="category-section">
+            <h2 class="category-title">多言語・翻訳システム</h2>
+            <div class="achievement-grid">
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">高性能多言語翻訳システム</div>
+                    <div class="achievement-description">
+                        多言語翻訳・音声認識・自動学習を統合した高性能翻訳システム。高精度翻訳・リアルタイム翻訳・自動学習機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="high-performance-multilingual-translation-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="high-performance-multilingual-translation-system-specification.html" class="spec-link">高性能多言語翻訳システム技術仕様書</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 金融・経済システム -->
+        <div class="category-section">
+            <h2 class="category-title">金融・経済システム</h2>
+            <div class="achievement-grid">
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">金融・経済統合システム</div>
+                    <div class="achievement-description">
+                        リスク分析・投資予測・不正検知・顧客分析を統合した金融AIシステム。リアルタイム分析・予測モデル・自動取引機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="financial-economic-integrated-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="financial-economic-integrated-system-specification.html" class="spec-link">金融・経済統合システム技術仕様書</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 航空・宇宙システム -->
+        <div class="category-section">
+            <h2 class="category-title">航空・宇宙システム</h2>
+            <div class="achievement-grid">
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">航空・宇宙統合システム</div>
+                    <div class="achievement-description">
+                        航空管制・軌道計算・通信制御を統合した航空宇宙システム。自動制御・安全監視・最適化機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="aerospace-integrated-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="aerospace-integrated-system-specification.html" class="spec-link">航空・宇宙統合システム技術仕様書</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 法務・行政システム -->
+        <div class="category-section">
+            <h2 class="category-title">法務・行政システム</h2>
+            <div class="achievement-grid">
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">法務・行政統合システム</div>
+                    <div class="achievement-description">
+                        法務管理・行政手続き・コンプライアンスを統合した法務行政システム。自動化処理・文書管理・監査機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="legal-administrative-integrated-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="legal-administrative-integrated-system-specification.html" class="spec-link">法務・行政統合システム技術仕様書</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 研究・開発システム -->
+        <div class="category-section">
+            <h2 class="category-title">研究・開発システム</h2>
+            <div class="achievement-grid">
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">研究・開発統合システム</div>
+                    <div class="achievement-description">
+                        研究管理・開発プロセス・イノベーションを統合した研究開発システム。プロジェクト管理・データ分析・協働機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="research-development-integrated-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="research-development-integrated-system-specification.html" class="spec-link">研究・開発統合システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">データ分析システム</div>
+                    <div class="achievement-description">
+                        大規模データの収集・分析・可視化を統合した包括的なデータ分析システム。リアルタイム処理・予測分析・自動レポート生成機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="data-analysis-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="data-analysis-system-specification.html" class="spec-link">データ分析システム技術仕様書</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 特殊技術システム -->
+        <div class="category-section">
+            <h2 class="category-title">特殊技術システム</h2>
+            <div class="achievement-grid">
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">予知工学システム</div>
+                    <div class="achievement-description">
+                        未来予測・リスク分析・意思決定支援を統合した予知工学システム。AI予測・自動分析・最適化機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="precognition-engineering-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="precognition-engineering-system-specification.html" class="spec-link">予知工学システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">危機管理システム</div>
+                    <div class="achievement-description">
+                        危機予測・対応策立案・自動対応を統合した危機管理システム。リアルタイム監視・自動対応・統合制御機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="crisis-management-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="crisis-management-system-specification.html" class="spec-link">危機管理システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">特殊技術構築案</div>
+                    <div class="achievement-description">
+                        次世代技術・革新的システム・未来構想を統合した特殊技術構築案。AI統合・自動化・最適化機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="specialized-technology-construction-plan.html" class="achievement-link">詳細を見る</a>
+                        <a href="specialized-technology-construction-plan-specification.html" class="spec-link">特殊技術構築案技術仕様書</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 緊急対応システム -->
+        <div class="category-section">
+            <h2 class="category-title">緊急対応システム</h2>
+            <div class="achievement-grid">
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">緊急事案構築システム</div>
+                    <div class="achievement-description">
+                        緊急事態対応・自動制御・統合管理を統合した緊急対応システム。リアルタイム監視・自動対応・統合制御機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="emergency-incident-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="emergency-incident-system-specification.html" class="spec-link">緊急事案構築システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">緊急避難システム</div>
+                    <div class="achievement-description">
+                        避難誘導・安全確保・統合制御を統合した緊急避難システム。自動誘導・安全監視・統合制御機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="emergency-evacuation-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="emergency-evacuation-system-specification.html" class="spec-link">緊急避難システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">緊急出動システム</div>
+                    <div class="achievement-description">
+                        緊急出動・自動制御・統合管理を統合した緊急出動システム。自動出動・統合制御・最適化機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="emergency-dispatch-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="emergency-dispatch-system-specification.html" class="spec-link">緊急出動システム技術仕様書</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 最急務案件システム -->
+        <div class="category-section">
+            <h2 class="category-title">最急務案件システム</h2>
+            <div class="achievement-grid">
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">リアルタイム脅威検知システム</div>
+                    <div class="achievement-description">
+                        AI駆動型リアルタイム脅威検知・自動対応システム。ネットワーク監視・AI分析・自動防御機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="real-time-threat-detection-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="real-time-threat-detection-system-specification.html" class="spec-link">リアルタイム脅威検知システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">ゼロデイ攻撃対策システム</div>
+                    <div class="achievement-description">
+                        未知の脅威に対する先制防御・自動対応システム。予測的防御・サンドボックス・行動分析機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="zero-day-attack-defense-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="zero-day-attack-defense-system-specification.html" class="spec-link">ゼロデイ攻撃対策システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">遠隔医療システム</div>
+                    <div class="achievement-description">
+                        AI駆動型遠隔診療・医療支援システム。遠隔診療・AI診断支援・健康データ管理機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="telemedicine-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="telemedicine-system-specification.html" class="spec-link">遠隔医療システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">医療データ統合管理システム</div>
+                    <div class="achievement-description">
+                        AI駆動型医療データ統合・分析・管理システム。データ統合・AI分析・セキュリティ機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="medical-data-integration-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="medical-data-integration-system-specification.html" class="spec-link">医療データ統合管理システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">不正取引検知システム</div>
+                    <div class="achievement-description">
+                        AI駆動型金融不正取引検知・防止システム。リアルタイム監視・AI異常検知・自動対応機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="fraud-detection-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="fraud-detection-system-specification.html" class="spec-link">不正取引検知システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">リスク管理AIシステム</div>
+                    <div class="achievement-description">
+                        AI駆動型包括的リスク管理・分析システム。市場リスク・信用リスク・運用リスク分析機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="risk-management-ai-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="risk-management-ai-system-specification.html" class="spec-link">リスク管理AIシステム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">コンプライアンス自動化システム</div>
+                    <div class="achievement-description">
+                        AI駆動型法規制遵守・監査自動化システム。文書自動分析・監査自動化・リスク評価機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="compliance-automation-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="compliance-automation-system-specification.html" class="spec-link">コンプライアンス自動化システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">気象予測AIシステム</div>
+                    <div class="achievement-description">
+                        AI駆動型高精度気象予測・分析システム。全球気象監視・AI予測モデル・異常気象予測機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="weather-prediction-ai-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="weather-prediction-ai-system-specification.html" class="spec-link">気象予測AIシステム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">災害早期警報システム</div>
+                    <div class="achievement-description">
+                        AI駆動型災害予測・早期警報システム。地震・津波監視・洪水予測・火山監視機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="disaster-early-warning-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="disaster-early-warning-system-specification.html" class="spec-link">災害早期警報システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">避難誘導システム</div>
+                    <div class="achievement-description">
+                        AI駆動型スマート避難誘導・支援システム。最適経路計算・混雑監視・個別誘導機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="evacuation-guidance-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="evacuation-guidance-system-specification.html" class="spec-link">避難誘導システム技術仕様書</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 次世代システム -->
+        <div class="category-section">
+            <h2 class="category-title">次世代システム</h2>
+            <div class="achievement-grid">
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">次世代型情報処理システム</div>
+                    <div class="achievement-description">
+                        次世代AI・量子計算・革新的技術を統合した情報処理システム。高性能処理・自動化・最適化機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="next-generation-information-processing-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="next-generation-information-processing-system-specification.html" class="spec-link">次世代型情報処理システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">次世代型ハッキングシステム</div>
+                    <div class="achievement-description">
+                        次世代セキュリティ・AI防御・革新的技術を統合したハッキングシステム。高精度防御・自動対応・統合制御機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="next-generation-hacking-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="next-generation-hacking-system-specification.html" class="spec-link">次世代型ハッキングシステム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">次世代型グラフィックスシステム</div>
+                    <div class="achievement-description">
+                        次世代グラフィックス・AI生成・革新的技術を統合したグラフィックスシステム。高品質描画・自動生成・最適化機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="next-generation-graphics-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="next-generation-graphics-system-specification.html" class="spec-link">次世代型グラフィックスシステム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">次世代型サイバーセキュリティ防御システム</div>
+                    <div class="achievement-description">
+                        AI駆動型包括的サイバーセキュリティ防御・監視・自動対応システム。次世代の脅威に対応する統合セキュリティプラットフォーム
+                    </div>
+                    <div class="button-container">
+                        <a href="next-generation-cybersecurity-defense-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="next-generation-cybersecurity-defense-system-specification.html" class="spec-link">次世代型サイバーセキュリティ防御システム技術仕様書</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 医療・介護システム -->
+        <div class="category-section">
+            <h2 class="category-title">医療・介護システム</h2>
+            <div class="achievement-grid">
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">救急医療システム</div>
+                    <div class="achievement-description">
+                        救急医療・緊急対応・医療制御を統合した救急医療システム。リアルタイム監視・自動診断・緊急対応機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="emergency-medical-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="emergency-medical-system-specification.html" class="spec-link">救急医療システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">介護システム</div>
+                    <div class="achievement-description">
+                        介護支援・健康監視・生活支援を統合した介護システム。自動監視・健康管理・介護支援機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="nursing-care-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="nursing-care-system-specification.html" class="spec-link">介護システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">難病理解システム</div>
+                    <div class="achievement-description">
+                        難病解析・治療支援・研究支援を統合した難病理解システム。AI診断・治療提案・研究支援機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="rare-disease-understanding-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="rare-disease-understanding-system-specification.html" class="spec-link">難病理解システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">障害理解システム</div>
+                    <div class="achievement-description">
+                        障害支援・アクセシビリティ・生活支援を統合した障害理解システム。支援技術・生活支援・社会参加機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="disability-understanding-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="disability-understanding-system-specification.html" class="spec-link">障害理解システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">再生医療システム</div>
+                    <div class="achievement-description">
+                        再生医療・細胞治療・組織再生を統合した再生医療システム。細胞培養・組織再生・治療支援機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="regenerative-medicine-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="regenerative-medicine-system-specification.html" class="spec-link">再生医療システム技術仕様書</a>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    
+                    <div class="achievement-title">特殊救難システム</div>
+                    <div class="achievement-description">
+                        特殊救難・緊急救助・災害対応を統合した特殊救難システム。緊急救助・災害対応・統合制御機能を実装
+                    </div>
+                    <div class="button-container">
+                        <a href="special-rescue-system.html" class="achievement-link">詳細を見る</a>
+                        <a href="special-rescue-system-specification.html" class="spec-link">特殊救難システム技術仕様書</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</body>
+</html> 
+
